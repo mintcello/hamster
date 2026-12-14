@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>合成大仓鼠 · Merge Big Hamster 🐹</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
   <style>
     :root {
       --bg-top: #fff7e8;
@@ -679,16 +680,16 @@
       // 11 adorable tiers
       const TIERS = [
         { r: 15,  score: 2,    body: '#7a7572', belly: '#dcd8d3', ear: '#5c5754', cheek: '#f7a6a6', type: 'seed' },
-        { r: 22,  score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
-        { r: 29,  score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
-        { r: 37,  score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
-        { r: 46,  score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
-        { r: 56,  score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
-        { r: 67,  score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
-        { r: 79,  score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
-        { r: 92,  score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
-        { r: 106, score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
-        { r: 122, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
+        { r: 21,  score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
+        { r: 28,  score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
+        { r: 36,  score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
+        { r: 44,  score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
+        { r: 53,  score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
+        { r: 63,  score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
+        { r: 73,  score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
+        { r: 84,  score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
+        { r: 96,  score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
+        { r: 108, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
       ];
 
       // DOM elements
@@ -755,9 +756,34 @@
         return L().tiers[idx] || I18N.en.tiers[idx];
       }
 
-      // Web Audio synthesized cute sounds
+      // Web Audio sounds + embedded real recorded cute pop SFX (Mixkit Free License, self-contained base64)
       let audioCtx = null;
       let muted = false;
+      const BUMP_SFX_B64 = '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DC5WAxCRAChWBgMif/4GCRAAMCwDgaBiYhhMbAAkcDBogAeAwBRt//+A8VAZlLAGDEOBjsWAZ6RoGr98BseoAaxLIGTDABhcbASF6tS1f/+BABAEgQPbAiEgAQgBYBh9SAmIWBAEA4X6AwMOQMBBULQP////wQBcL4ilCFJ4QFDBxMoizRlS4LTJo3gAE//Z/8U/Z///////+rqVTEFNRTMuOTkuNVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGQgD/AAAAAHAAAIAAAAAOAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZEIP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBkZA/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+      let bumpAudioBuffer = null;
+      let bumpAudioDecoding = false;
+
+      function decodeBumpBuffer(ac) {
+        if (!ac || bumpAudioBuffer || bumpAudioDecoding) return;
+        bumpAudioDecoding = true;
+        try {
+          const bin = atob(BUMP_SFX_B64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          ac.decodeAudioData(
+            arr.buffer,
+            function (buf) {
+              bumpAudioBuffer = buf;
+              bumpAudioDecoding = false;
+            },
+            function () {
+              bumpAudioDecoding = false;
+            }
+          );
+        } catch (e) {
+          bumpAudioDecoding = false;
+        }
+      }
 
       function ensureAudio() {
         if (muted) return null;
@@ -767,6 +793,9 @@
         }
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().catch(function () {});
+        }
+        if (audioCtx && !bumpAudioBuffer && !bumpAudioDecoding) {
+          decodeBumpBuffer(audioCtx);
         }
         return audioCtx;
       }
@@ -786,6 +815,22 @@
         gain.connect(ac.destination);
         osc.start(now);
         osc.stop(now + 0.1);
+      }
+
+      function playBumpSqueakSound(targetTier, relSpeed) {
+        const ac = ensureAudio();
+        if (!ac || !bumpAudioBuffer) return;
+        const now = ac.currentTime;
+        const vol = Math.min(0.85, 0.65 + Math.min(relSpeed || 2, 8) * 0.025);
+
+        const src = ac.createBufferSource();
+        const gain = ac.createGain();
+        src.buffer = bumpAudioBuffer;
+        src.playbackRate.setValueAtTime(1.0, now);
+        gain.gain.setValueAtTime(vol, now);
+        src.connect(gain);
+        gain.connect(ac.destination);
+        src.start(now);
       }
 
       function playMergeSound(tier, combo) {
@@ -860,9 +905,156 @@
 
       // Game State
       let bodies = [];
+      let mergingAnims = [];
       let particles = [];
       let floatTexts = [];
       let score = 0;
+      let prevAimX = WORLD_W / 2;
+      let aimTilt = 0;
+
+      // Matter.js physics engine & world
+      let mEngine = null;
+      let mWorld = null;
+      let mWalls = [];
+      let mBodyMap = new Map();
+      let pendingCollisionPairs = [];
+      let physicsAccum = 0;
+      let activeDroppedBodyId = null;
+      let activeDropSqueaked = false;
+
+      function initMatterWorld() {
+        if (typeof Matter === 'undefined') return;
+        const Engine = Matter.Engine;
+        const Bodies = Matter.Bodies;
+        const Composite = Matter.Composite;
+        const Events = Matter.Events;
+
+        if (!mEngine) {
+          mEngine = Engine.create({
+            gravity: { x: 0, y: 1.85 },
+            positionIterations: 10,
+            velocityIterations: 8
+          });
+          mWorld = mEngine.world;
+
+          Events.on(mEngine, 'collisionStart', function (event) {
+            const pairs = event.pairs;
+            for (let i = 0; i < pairs.length; i++) {
+              const pair = pairs[i];
+              const a = mBodyMap.get(pair.bodyA.id);
+              const b = mBodyMap.get(pair.bodyB.id);
+
+              if (a && b && a.tier === b.tier && !a.merging && !b.merging) {
+                if (activeDroppedBodyId !== null && (a.id === activeDroppedBodyId || b.id === activeDroppedBodyId)) {
+                  activeDropSqueaked = true;
+                }
+                pendingCollisionPairs.push([a, b]);
+                continue;
+              }
+
+              const vA = pair.bodyA.velocity;
+              const vB = pair.bodyB.velocity;
+              const n = pair.collision.normal;
+              const relSpeed = Math.abs((vB.x - vA.x) * n.x + (vB.y - vA.y) * n.y);
+              if (
+                a && b && !a.merging && !b.merging &&
+                !activeDropSqueaked && activeDroppedBodyId !== null &&
+                (a.id === activeDroppedBodyId || b.id === activeDroppedBodyId) &&
+                relSpeed > 0.55
+              ) {
+                const bumpedTarget = (a.id === activeDroppedBodyId) ? b : a;
+                activeDropSqueaked = true;
+                playBumpSqueakSound(bumpedTarget.tier, relSpeed);
+              }
+              if (relSpeed > 1.35) {
+                const hitAng = Math.atan2(n.y, n.x) - Math.PI * 0.5;
+                if (a) applySquishImpulse(a, relSpeed * 42, hitAng);
+                if (b) applySquishImpulse(b, relSpeed * 42, hitAng);
+              }
+            }
+          });
+
+          Events.on(mEngine, 'collisionActive', function (event) {
+            const pairs = event.pairs;
+            for (let i = 0; i < pairs.length; i++) {
+              const pair = pairs[i];
+              const a = mBodyMap.get(pair.bodyA.id);
+              const b = mBodyMap.get(pair.bodyB.id);
+              if (a && b && a.tier === b.tier && !a.merging && !b.merging) {
+                pendingCollisionPairs.push([a, b]);
+              }
+            }
+          });
+        } else {
+          Composite.clear(mWorld, false);
+        }
+
+        mBodyMap.clear();
+        pendingCollisionPairs = [];
+
+        const wallOpts = {
+          isStatic: true,
+          restitution: 0.20,
+          friction: 0.03,
+          frictionStatic: 0.02
+        };
+        const floor = Bodies.rectangle(WORLD_W / 2, FLOOR_Y + 30, WORLD_W + 80, 60, wallOpts);
+        const leftWall = Bodies.rectangle(WALL_PAD - 30, WORLD_H / 2, 60, WORLD_H * 2, wallOpts);
+        const rightWall = Bodies.rectangle(WORLD_W - WALL_PAD + 30, WORLD_H / 2, 60, WORLD_H * 2, wallOpts);
+        mWalls = [floor, leftWall, rightWall];
+        Composite.add(mWorld, mWalls);
+      }
+
+      function createHamsterBody(tier, x, y, vx, vy, angle, omega, extraOpts) {
+        const t = TIERS[tier];
+        let mb = null;
+        if (typeof Matter !== 'undefined' && mWorld) {
+          const sizeRatio = tier / (TIERS.length - 1);
+          mb = Matter.Bodies.circle(x, y, t.r, {
+            restitution: 0.21 - sizeRatio * 0.05,
+            friction: 0.035,
+            frictionStatic: 0.02,
+            frictionAir: 0.004 + sizeRatio * 0.006,
+            density: 0.0014 + sizeRatio * 0.0018,
+            slop: 0.01
+          }, 64);
+          if (angle) Matter.Body.setAngle(mb, angle);
+          Matter.Body.setVelocity(mb, { x: vx / 60, y: vy / 60 });
+          if (omega) Matter.Body.setAngularVelocity(mb, omega / 60);
+          Matter.Composite.add(mWorld, mb);
+        }
+        const obj = {
+          id: nextBodyId++,
+          tier: tier,
+          x: x,
+          y: y,
+          vx: vx,
+          vy: vy,
+          r: t.r,
+          angle: angle || 0,
+          omega: omega || 0,
+          age: (extraOpts && extraOpts.age) || 0,
+          popTimer: (extraOpts && extraOpts.popTimer) || 0.18,
+          spawnScale: (extraOpts && extraOpts.spawnScale) || 1,
+          sq: (extraOpts && extraOpts.sq !== undefined) ? extraOpts.sq : -0.07,
+          sqVel: (extraOpts && extraOpts.sqVel !== undefined) ? extraOpts.sqVel : 1.7,
+          sqAngle: 0,
+          merging: false,
+          blinkTimer: 1.5 + Math.random() * 3.5,
+          mb: mb
+        };
+        if (mb) mBodyMap.set(mb.id, obj);
+        bodies.push(obj);
+        return obj;
+      }
+
+      function removeHamsterBody(obj) {
+        if (obj.mb && typeof Matter !== 'undefined' && mWorld) {
+          mBodyMap.delete(obj.mb.id);
+          Matter.Composite.remove(mWorld, obj.mb);
+          obj.mb = null;
+        }
+      }
       let bestScore = Math.max(0, parseInt(readStorage('merge_big_hamster_best') || '0', 10) || 0);
       let currentTier = 0;
       let nextTier = 1;
@@ -1268,20 +1460,18 @@
         const t = TIERS[currentTier];
         const x = clampAimX(aimX);
 
-        bodies.push({
-          id: nextBodyId++,
-          tier: currentTier,
-          x: x,
-          y: SPAWN_Y,
-          vx: (Math.random() - 0.5) * 8,
-          vy: 10,
-          r: t.r,
-          angle: 0,
-          omega: 0,
-          age: 0,
-          popTimer: 0.16,
-          blinkTimer: 1.5 + Math.random() * 3.5
-        });
+        const droppedBody = createHamsterBody(
+          currentTier,
+          x,
+          SPAWN_Y,
+          (Math.random() - 0.5) * 12,
+          120,
+          aimTilt * 0.6,
+          (Math.random() - 0.5) * 0.5,
+          { age: 0, popTimer: 0.16, spawnScale: 1, sq: -0.06, sqVel: 1.5 }
+        );
+        activeDroppedBodyId = droppedBody.id;
+        activeDropSqueaked = false;
 
         unlockedTiers.add(currentTier);
         if (currentTier > highestTier) highestTier = currentTier;
@@ -1305,181 +1495,190 @@
         playShakeSound();
         for (let i = 0; i < bodies.length; i++) {
           const b = bodies[i];
-          b.vx += (Math.random() - 0.5) * 260;
-          b.vy -= 140 + Math.random() * 140;
-          b.omega += (Math.random() - 0.5) * 6;
+          const dvx = (Math.random() - 0.5) * 340;
+          const dvy = -(220 + Math.random() * 180);
+          if (b.mb && typeof Matter !== 'undefined') {
+            Matter.Body.setVelocity(b.mb, {
+              x: b.mb.velocity.x + dvx / 60,
+              y: b.mb.velocity.y + dvy / 60
+            });
+            Matter.Body.setAngularVelocity(b.mb, (Math.random() - 0.5) * 0.14);
+          } else {
+            b.vx += dvx;
+            b.vy += dvy;
+          }
+          b.sqVel += (Math.random() > 0.5 ? 1 : -1) * 3.2;
         }
         showToast(L().toastShake);
         updateHUD();
       }
 
-      function stepPhysics(dt) {
-        const gravity = 980;
-        const substeps = 8;
-        const sdt = dt / substeps;
-        const pendingMerges = [];
-        const mergedIds = new Set();
+      function applySquishImpulse(body, impactSpeed, impactAngle) {
+        if (impactSpeed < 54) return;
+        const strength = Math.min((impactSpeed - 46) * 0.0085, 3.9);
+        body.sqVel = Math.max(-5.8, Math.min(5.8, (body.sqVel || 0) + strength));
+        body.sqAngle = impactAngle;
+      }
 
-        for (let s = 0; s < substeps; s++) {
-          for (let i = 0; i < bodies.length; i++) {
-            const b = bodies[i];
-            b.vy += gravity * sdt;
-            b.x += b.vx * sdt;
-            b.y += b.vy * sdt;
-            b.angle += b.omega * sdt;
+      function completeMerge(anim) {
+        const lang = L();
+        const mx = anim.mx;
+        const my = anim.my;
+        const tier = anim.tier;
 
-            b.vx *= 0.9992;
-            b.vy *= 0.9995;
-            b.omega *= 0.992;
+        comboCount++;
+        comboTimer = 1.35;
 
-            if (b.y + b.r > FLOOR_Y) {
-              b.y = FLOOR_Y - b.r;
-              if (b.vy > 0) b.vy = -b.vy * 0.18;
-              b.vx *= 0.92;
-              b.omega = b.vx / Math.max(10, b.r);
+        if (tier === TIERS.length - 1) {
+          const bonus = 4096;
+          score += bonus;
+          spawnParticles(mx, my, '#ffd747', 34, true);
+          spawnFloatText(mx, my - 12, lang.doubleKingFloat(bonus), '#e66b38', 21);
+          showToast(lang.toastDoubleKing);
+          playMergeSound(TIERS.length - 1, comboCount + 2);
+        } else {
+          const newTier = tier + 1;
+          const nt = TIERS[newTier];
+          const clampedX = Math.max(WALL_PAD + nt.r, Math.min(WORLD_W - WALL_PAD - nt.r, mx));
+          const clampedY = Math.min(FLOOR_Y - nt.r, my);
+
+          const waveRadius = nt.r * 1.85 + 22;
+          for (let k = 0; k < bodies.length; k++) {
+            const nb = bodies[k];
+            const wx = nb.x - clampedX;
+            const wy = nb.y - clampedY;
+            const wd = Math.hypot(wx, wy) || 1;
+            if (wd < waveRadius) {
+              const push = (1 - wd / waveRadius) * 140;
+              if (nb.mb && typeof Matter !== 'undefined') {
+                Matter.Body.setVelocity(nb.mb, {
+                  x: nb.mb.velocity.x + (wx / wd) * (push / 60),
+                  y: nb.mb.velocity.y + (wy / wd) * (push / 60) * 0.45
+                });
+              }
+              applySquishImpulse(nb, push * 0.9, Math.atan2(wy, wx) - Math.PI * 0.5);
             }
-            if (b.x - b.r < WALL_PAD) {
-              b.x = WALL_PAD + b.r;
-              if (b.vx < 0) b.vx = -b.vx * 0.25;
-            } else if (b.x + b.r > WORLD_W - WALL_PAD) {
-              b.x = WORLD_W - WALL_PAD - b.r;
-              if (b.vx > 0) b.vx = -b.vx * 0.25;
+          }
+
+          createHamsterBody(
+            newTier,
+            clampedX,
+            clampedY,
+            anim.vx * 0.28,
+            Math.min(anim.vy * 0.25, -45),
+            anim.angle * 0.35,
+            0,
+            { age: 0.85, popTimer: 0.30, spawnScale: 0.68, sq: 0.17, sqVel: 2.8 }
+          );
+
+          const comboBonus = comboCount > 1 ? Math.round(nt.score * (comboCount - 1) * 0.25) : 0;
+          const gained = nt.score + comboBonus;
+          score += gained;
+
+          const isNew = !unlockedTiers.has(newTier);
+          unlockedTiers.add(newTier);
+          if (newTier > highestTier) highestTier = newTier;
+          if (isNew) {
+            updateEvoStrip(newTier);
+            if (newTier === TIERS.length - 1) {
+              showToast(lang.toastKing);
+            } else if (newTier >= 7) {
+              showToast(lang.toastUnlock(tierName(newTier)));
+            }
+          }
+
+          spawnParticles(clampedX, clampedY, nt.body, newTier >= 8 ? 22 : 12, newTier === TIERS.length - 1);
+          const label = comboCount > 1 ? ('+' + gained + lang.comboTag(comboCount)) : ('+' + gained);
+          spawnFloatText(clampedX, clampedY - nt.r * 0.4, label, newTier >= 8 ? '#d94d5a' : '#e66b38', newTier >= 8 ? 20 : 16);
+          playMergeSound(newTier, comboCount);
+        }
+        updateHUD();
+      }
+
+      function stepPhysics(dt) {
+        if (typeof Matter !== 'undefined' && mEngine) {
+          // Strict fixed 60Hz timestep so 60Hz/90Hz/120Hz phones all behave identically with zero Verlet glitches
+          const FIXED_MS = 1000 / 60;
+          physicsAccum = Math.min(physicsAccum + dt * 1000, FIXED_MS * 3);
+          while (physicsAccum >= FIXED_MS) {
+            Matter.Engine.update(mEngine, FIXED_MS);
+            physicsAccum -= FIXED_MS;
+
+            // Only apply gentle speed/spin safety caps when exceeded (never spam setVelocity on resting bodies!)
+            for (let i = 0; i < bodies.length; i++) {
+              const b = bodies[i];
+              if (!b.mb) continue;
+              const sizeRatio = b.tier / (TIERS.length - 1);
+              const maxRollVx = 4.6 - sizeRatio * 2.2;
+              if (Math.abs(b.mb.velocity.x) > maxRollVx) {
+                Matter.Body.setVelocity(b.mb, {
+                  x: Math.sign(b.mb.velocity.x) * maxRollVx,
+                  y: b.mb.velocity.y
+                });
+              }
+              const maxAng = 0.14 - sizeRatio * 0.06;
+              if (Math.abs(b.mb.angularVelocity) > maxAng) {
+                Matter.Body.setAngularVelocity(b.mb, Math.sign(b.mb.angularVelocity) * maxAng);
+              }
             }
           }
 
           for (let i = 0; i < bodies.length; i++) {
-            const a = bodies[i];
-            if (mergedIds.has(a.id)) continue;
-            for (let j = i + 1; j < bodies.length; j++) {
-              const b = bodies[j];
-              if (mergedIds.has(b.id)) continue;
-
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const distSq = dx * dx + dy * dy;
-              const minDist = a.r + b.r;
-
-              if (distSq < minDist * minDist) {
-                if (a.tier === b.tier) {
-                  mergedIds.add(a.id);
-                  mergedIds.add(b.id);
-                  pendingMerges.push([a, b]);
-                  break;
-                }
-
-                const dist = Math.sqrt(distSq) || 0.001;
-                const nx = dx / dist;
-                const ny = dy / dist;
-                const overlap = minDist - dist;
-
-                const massA = a.r * a.r;
-                const massB = b.r * b.r;
-                const invSum = 1 / (massA + massB);
-
-                const corr = overlap * 0.85;
-                a.x -= nx * corr * (massB * invSum);
-                a.y -= ny * corr * (massB * invSum);
-                b.x += nx * corr * (massA * invSum);
-                b.y += ny * corr * (massA * invSum);
-
-                const rvx = b.vx - a.vx;
-                const rvy = b.vy - a.vy;
-                const velAlongNormal = rvx * nx + rvy * ny;
-
-                if (velAlongNormal < 0) {
-                  const restitution = 0.14;
-                  const jImp = -(1 + restitution) * velAlongNormal / (1 / massA + 1 / massB);
-                  const ix = jImp * nx;
-                  const iy = jImp * ny;
-
-                  a.vx -= ix / massA;
-                  a.vy -= iy / massA;
-                  b.vx += ix / massB;
-                  b.vy += iy / massB;
-
-                  const tx = -ny;
-                  const ty = nx;
-                  const vt = rvx * tx + rvy * ty;
-                  const jt = -vt * 0.12 / (1 / massA + 1 / massB);
-                  a.vx -= (jt * tx) / massA;
-                  a.vy -= (jt * ty) / massA;
-                  b.vx += (jt * tx) / massB;
-                  b.vy += (jt * ty) / massB;
-
-                  a.omega -= (vt * 0.008) / Math.max(10, a.r);
-                  b.omega += (vt * 0.008) / Math.max(10, b.r);
-                }
-              }
-            }
+            const b = bodies[i];
+            if (!b.mb) continue;
+            b.x = b.mb.position.x;
+            b.y = b.mb.position.y;
+            b.vx = b.mb.velocity.x * 60;
+            b.vy = b.mb.velocity.y * 60;
+            b.angle = b.mb.angle;
+            b.omega = b.mb.angularVelocity * 60;
           }
         }
 
-        if (pendingMerges.length > 0) {
-          const lang = L();
-          bodies = bodies.filter(function (b) {
-            return !mergedIds.has(b.id);
-          });
+        if (pendingCollisionPairs.length > 0) {
+          const toRemove = new Set();
+          for (let i = 0; i < pendingCollisionPairs.length; i++) {
+            const a = pendingCollisionPairs[i][0];
+            const b = pendingCollisionPairs[i][1];
+            if (a.merging || b.merging || toRemove.has(a.id) || toRemove.has(b.id)) continue;
+            a.merging = true;
+            b.merging = true;
+            toRemove.add(a.id);
+            toRemove.add(b.id);
+            removeHamsterBody(a);
+            removeHamsterBody(b);
 
-          pendingMerges.forEach(function (pair) {
-            const a = pair[0];
-            const b = pair[1];
-            const mx = (a.x + b.x) * 0.5;
-            const my = (a.y + b.y) * 0.5;
+            mergingAnims.push({
+              tier: a.tier,
+              r: a.r,
+              ax: a.x,
+              ay: a.y,
+              aAng: a.angle,
+              bx: b.x,
+              by: b.y,
+              bAng: b.angle,
+              mx: (a.x + b.x) * 0.5,
+              my: (a.y + b.y) * 0.5,
+              vx: (a.vx + b.vx) * 0.5,
+              vy: (a.vy + b.vy) * 0.5,
+              angle: (a.angle + b.angle) * 0.5,
+              t: 0,
+              dur: 0.085
+            });
+          }
+          pendingCollisionPairs = [];
+          if (toRemove.size > 0) {
+            bodies = bodies.filter(function (b) { return !toRemove.has(b.id); });
+          }
+        }
 
-            comboCount++;
-            comboTimer = 1.35;
-
-            if (a.tier === TIERS.length - 1) {
-              const bonus = 4096;
-              score += bonus;
-              spawnParticles(mx, my, '#ffd747', 34, true);
-              spawnFloatText(mx, my - 12, lang.doubleKingFloat(bonus), '#e66b38', 21);
-              showToast(lang.toastDoubleKing);
-              playMergeSound(TIERS.length - 1, comboCount + 2);
-            } else {
-              const newTier = a.tier + 1;
-              const nt = TIERS[newTier];
-              const clampedX = Math.max(WALL_PAD + nt.r, Math.min(WORLD_W - WALL_PAD - nt.r, mx));
-              const clampedY = Math.min(FLOOR_Y - nt.r, my);
-
-              bodies.push({
-                id: nextBodyId++,
-                tier: newTier,
-                x: clampedX,
-                y: clampedY,
-                vx: (a.vx + b.vx) * 0.35,
-                vy: Math.min((a.vy + b.vy) * 0.35, -55),
-                r: nt.r,
-                angle: 0,
-                omega: (a.omega + b.omega) * 0.3,
-                age: 0.8,
-                popTimer: 0.28,
-                blinkTimer: 2 + Math.random() * 3
-              });
-
-              const comboBonus = comboCount > 1 ? Math.round(nt.score * (comboCount - 1) * 0.25) : 0;
-              const gained = nt.score + comboBonus;
-              score += gained;
-
-              const isNew = !unlockedTiers.has(newTier);
-              unlockedTiers.add(newTier);
-              if (newTier > highestTier) highestTier = newTier;
-              if (isNew) {
-                updateEvoStrip(newTier);
-                if (newTier === TIERS.length - 1) {
-                  showToast(lang.toastKing);
-                } else if (newTier >= 7) {
-                  showToast(lang.toastUnlock(tierName(newTier)));
-                }
-              }
-
-              spawnParticles(clampedX, clampedY, nt.body, newTier >= 8 ? 22 : 12, newTier === TIERS.length - 1);
-              const label = comboCount > 1 ? ('+' + gained + lang.comboTag(comboCount)) : ('+' + gained);
-              spawnFloatText(clampedX, clampedY - nt.r * 0.4, label, newTier >= 8 ? '#d94d5a' : '#e66b38', newTier >= 8 ? 20 : 16);
-              playMergeSound(newTier, comboCount);
-            }
-          });
-          updateHUD();
+        for (let i = mergingAnims.length - 1; i >= 0; i--) {
+          const anim = mergingAnims[i];
+          anim.t += dt;
+          if (anim.t >= anim.dur) {
+            mergingAnims.splice(i, 1);
+            completeMerge(anim);
+          }
         }
 
         let anyOverDanger = false;
@@ -1487,10 +1686,27 @@
           const b = bodies[i];
           b.age += dt;
           if (b.popTimer > 0) b.popTimer = Math.max(0, b.popTimer - dt);
+          if (b.spawnScale < 1) {
+            b.spawnScale = Math.min(1, b.spawnScale + dt * 3.8);
+          }
           b.blinkTimer -= dt;
           if (b.blinkTimer < -0.14) b.blinkTimer = 2.2 + Math.random() * 4;
 
-          if (b.age > 1.1 && b.y - b.r < DANGER_Y) {
+          const sq = b.sq || 0;
+          let sqVel = b.sqVel || 0;
+          const acc = -260 * sq - 14.5 * sqVel;
+          sqVel += acc * dt;
+          let nextSq = sq + sqVel * dt;
+          if (nextSq > 0.22) { nextSq = 0.22; sqVel *= -0.30; }
+          if (nextSq < -0.19) { nextSq = -0.19; sqVel *= -0.30; }
+          if (Math.abs(nextSq) < 0.001 && Math.abs(sqVel) < 0.01) {
+            nextSq = 0;
+            sqVel = 0;
+          }
+          b.sq = nextSq;
+          b.sqVel = sqVel;
+
+          if (b.age > 1.2 && b.y - b.r < DANGER_Y) {
             anyOverDanger = true;
           }
         }
@@ -1600,9 +1816,39 @@
           ctx.stroke();
           ctx.restore();
 
+          const breath = 1 + Math.sin(nowMs * 0.0055) * 0.025;
           ctx.save();
-          ctx.translate(clampedX, SPAWN_Y);
+          ctx.translate(clampedX, SPAWN_Y + Math.sin(nowMs * 0.0055) * 1.4);
+          ctx.rotate(aimTilt);
+          ctx.scale(breath, 2 - breath);
           drawHamster(ctx, currentTier, t.r, { excited: isPointerDown });
+          ctx.restore();
+        }
+
+        for (let i = 0; i < mergingAnims.length; i++) {
+          const anim = mergingAnims[i];
+          const p = Math.min(1, anim.t / anim.dur);
+          const ease = p * p;
+          const ax = anim.ax + (anim.mx - anim.ax) * ease;
+          const ay = anim.ay + (anim.my - anim.ay) * ease;
+          const bx = anim.bx + (anim.mx - anim.bx) * ease;
+          const by = anim.by + (anim.my - anim.by) * ease;
+          const shrink = 1 - ease * 0.28;
+
+          ctx.save();
+          ctx.globalAlpha = 1 - ease * 0.35;
+          ctx.translate(ax, ay);
+          ctx.rotate(anim.aAng);
+          ctx.scale(shrink, shrink);
+          drawHamster(ctx, anim.tier, anim.r, { excited: true });
+          ctx.restore();
+
+          ctx.save();
+          ctx.globalAlpha = 1 - ease * 0.35;
+          ctx.translate(bx, by);
+          ctx.rotate(anim.bAng);
+          ctx.scale(shrink, shrink);
+          drawHamster(ctx, anim.tier, anim.r, { excited: true });
           ctx.restore();
         }
 
@@ -1610,21 +1856,32 @@
           const b = bodies[i];
           ctx.save();
           ctx.translate(b.x, b.y);
-          ctx.rotate(b.angle);
 
-          let sx = 1;
-          let sy = 1;
+          let sq = b.sq || 0;
           if (b.popTimer > 0) {
-            const p = b.popTimer / 0.28;
-            const bounce = Math.sin(p * Math.PI) * 0.18;
-            sx = 1 + bounce;
-            sy = 1 - bounce * 0.7;
+            const p = b.popTimer / 0.30;
+            sq += Math.sin(p * Math.PI * 1.5) * 0.08 * p;
           }
+          const fallStretch = b.vy > 220 ? Math.min((b.vy - 220) * 0.00018, 0.07) : 0;
+          const baseScale = b.spawnScale || 1;
+          const sx = Math.max(0.80, Math.min(1.24, 1 + sq - fallStretch)) * baseScale;
+          const sy = Math.max(0.80, Math.min(1.24, 1 - sq * 0.85 + fallStretch)) * baseScale;
+
+          const sqAng = b.sqAngle || 0;
+          if (Math.abs(sq) > 0.002) {
+            ctx.rotate(sqAng);
+            ctx.scale(sx, sy);
+            ctx.rotate(b.angle - sqAng);
+          } else {
+            ctx.scale(sx, sy);
+            ctx.rotate(b.angle);
+          }
+
           drawHamster(ctx, b.tier, b.r, {
             blink: b.blinkTimer < 0,
-            excited: b.popTimer > 0,
-            scaleX: sx,
-            scaleY: sy
+            excited: b.popTimer > 0 || Math.abs(sq) > 0.09,
+            scaleX: 1,
+            scaleY: 1
           });
           ctx.restore();
         }
@@ -1665,6 +1922,10 @@
         if (!gameOver) {
           if (keysHeld.left) aimX = clampAimX(aimX - 280 * dt);
           if (keysHeld.right) aimX = clampAimX(aimX + 280 * dt);
+          const aimDelta = (aimX - prevAimX) / Math.max(0.008, dt);
+          prevAimX = aimX;
+          const targetTilt = Math.max(-0.18, Math.min(0.18, aimDelta * 0.00045));
+          aimTilt += (targetTilt - aimTilt) * Math.min(1, dt * 14);
 
           if (dropCooldown > 0) {
             dropCooldown -= dt;
@@ -1708,8 +1969,15 @@
 
       function resetGame() {
         bodies = [];
+        mergingAnims = [];
         particles = [];
         floatTexts = [];
+        prevAimX = WORLD_W / 2;
+        aimTilt = 0;
+        physicsAccum = 0;
+        activeDroppedBodyId = null;
+        activeDropSqueaked = false;
+        initMatterWorld();
         score = 0;
         currentTier = 0;
         nextTier = 1;
