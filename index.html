@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>合成大仓鼠 🐹</title>
+  <title>合成大仓鼠 · Merge Big Hamster 🐹</title>
   <style>
     :root {
       --bg-top: #fff7e8;
@@ -33,7 +33,7 @@
       min-height: 100%;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text-main);
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic ProN", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
@@ -62,7 +62,7 @@
       background: var(--card-bg);
       border: 2px solid #f2d5ae;
       border-radius: 18px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       box-shadow: 0 6px 18px rgba(156, 102, 57, 0.12);
     }
 
@@ -70,44 +70,53 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .game-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .subtitle {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .controls-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       border: 2px solid #ecd0aa;
       background: #fff9ef;
       color: var(--text-main);
-      border-radius: 12px;
-      height: 36px;
-      padding: 0 10px;
-      font-size: 0.82rem;
+      border-radius: 11px;
+      height: 34px;
+      padding: 0 8px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
+      white-space: nowrap;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -162,10 +171,10 @@
       background: var(--card-bg);
       border: 2px solid #f2d5ae;
       border-radius: 16px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 4px 12px rgba(156, 102, 57, 0.08);
     }
 
@@ -173,19 +182,24 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      max-width: 92px;
     }
 
     .next-name {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 92px;
     }
 
     #nextCanvas {
       width: 44px;
       height: 44px;
       display: block;
+      flex-shrink: 0;
     }
 
     /* Game Jar Container */
@@ -225,7 +239,7 @@
     }
 
     .hint-text {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-soft);
       line-height: 1.3;
     }
@@ -235,7 +249,7 @@
       background: linear-gradient(180deg, #ff9d6c 0%, var(--accent) 100%);
       color: #fff;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 8px 12px;
       border-radius: 12px;
       cursor: pointer;
@@ -364,7 +378,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--text-main);
     }
@@ -421,6 +435,9 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 15;
       white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -433,10 +450,14 @@
         padding: 8px 6px 14px;
       }
       .game-title {
-        font-size: 1.02rem;
+        font-size: 0.96rem;
       }
       .stat-value {
         font-size: 1.12rem;
+      }
+      .icon-btn {
+        padding: 0 6px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -445,27 +466,28 @@
   <div class="app-shell">
     <div class="header">
       <div class="title-group">
-        <h1 class="game-title">🐹 合成大仓鼠</h1>
-        <div class="subtitle">从瓜子仁一路合成糯叽叽大仓鼠王</div>
+        <h1 id="gameTitle" class="game-title">🐹 合成大仓鼠</h1>
+        <div id="gameSubtitle" class="subtitle">从瓜子仁一路合成糯叽叽大仓鼠王</div>
       </div>
       <div class="controls-row">
-        <button id="muteBtn" class="icon-btn" type="button" title="音效开关">🔊 音效</button>
-        <button id="restartBtn" class="icon-btn" type="button" title="重新开始">↻ 重来</button>
+        <button id="langBtn" class="icon-btn" type="button" title="Switch Language">🌐 中文</button>
+        <button id="muteBtn" class="icon-btn" type="button" title="Sound">🔊</button>
+        <button id="restartBtn" class="icon-btn" type="button" title="Restart">↻</button>
       </div>
     </div>
 
     <div class="hud">
       <div class="stat-card">
-        <span class="stat-label">当前得分</span>
+        <span id="scoreLabel" class="stat-label">当前得分</span>
         <span id="scoreVal" class="stat-value">0</span>
       </div>
       <div class="stat-card">
-        <span class="stat-label">最高纪录</span>
+        <span id="bestLabel" class="stat-label">最高纪录</span>
         <span id="bestVal" class="stat-value">0</span>
       </div>
       <div class="next-card">
         <div class="next-text">
-          <span class="stat-label">下一个</span>
+          <span id="nextLabel" class="stat-label">下一个</span>
           <span id="nextName" class="next-name">瓜子仁</span>
         </div>
         <canvas id="nextCanvas" width="88" height="88"></canvas>
@@ -487,13 +509,13 @@
     </div>
 
     <div class="action-bar">
-      <div class="hint-text">滑动或方向键瞄准，点击 / 空格投放，相同仓鼠相撞即可合体</div>
+      <div id="hintText" class="hint-text">滑动或方向键瞄准，点击 / 空格投放，相同仓鼠相撞即可合体</div>
       <button id="shakeBtn" class="shake-btn" type="button">🫧 晃一下 (3)</button>
     </div>
 
     <div class="evo-card">
       <div class="evo-header">
-        <span>仓鼠进化图鉴</span>
+        <span id="evoTitle">仓鼠进化图鉴</span>
         <span id="unlockCount">已解锁 1 / 11</span>
       </div>
       <div id="evoList" class="evo-list"></div>
@@ -504,7 +526,7 @@
     (function () {
       'use strict';
 
-      // Logical world dimensions (scaled cleanly to any screen)
+      // Logical world dimensions
       const WORLD_W = 420;
       const WORLD_H = 540;
       const DANGER_Y = 98;
@@ -512,19 +534,161 @@
       const FLOOR_Y = WORLD_H - 12;
       const WALL_PAD = 8;
 
-      // 11 adorable tiers from sunflower seed to Ultimate Big Hamster King
+      // 4 Languages: Simplified Chinese, English, Japanese, Spanish
+      const LANG_ORDER = ['zh', 'en', 'ja', 'es'];
+
+      const I18N = {
+        zh: {
+          htmlLang: 'zh-CN',
+          pageTitle: '合成大仓鼠 🐹',
+          langLabel: '🌐 中文',
+          title: '🐹 合成大仓鼠',
+          subtitle: '从瓜子仁一路合成糯叽叽大仓鼠王',
+          score: '当前得分',
+          best: '最高纪录',
+          next: '下一个',
+          hint: '滑动或方向键瞄准，点击 / 空格投放，相同仓鼠相撞即可合体',
+          shake: function (n) { return '🫧 晃一下 (' + n + ')'; },
+          evoTitle: '仓鼠进化图鉴',
+          unlocked: function (a, b) { return '已解锁 ' + a + ' / ' + b; },
+          playAgain: '再来一窝 🐹',
+          toastRestart: '🐹 新的一窝仓鼠准备就绪！',
+          toastShake: '🫧 晃了一下鼠窝，圆团子滚起来啦！',
+          toastKing: '👑 恭喜合成终极大仓鼠王！太糯叽叽了！',
+          toastDoubleKing: '👑 传说诞生！两只大仓鼠王合体啦！',
+          toastUnlock: function (name) { return '✨ 解锁新形态：' + name + '！'; },
+          comboTag: function (n) { return ' 连击x' + n; },
+          doubleKingFloat: function (pts) { return '👑 双王合体 +' + pts; },
+          dangerWarn: function (sec) { return '⚠️ 警戒 ' + sec + 's'; },
+          ptsSuffix: '分',
+          endKingBadge: '👑 仓鼠王养育大师',
+          endKingTitle: '这一窝太圆润啦！',
+          endKingDesc: '成功合出了终极【大仓鼠王】，满罐子都是糯叽叽的含金量！',
+          endHighBadge: '✨ 资深撸鼠选手',
+          endHighTitle: '差一点点就出王啦！',
+          endHighDesc: function (name) { return '本局最高合成到【' + name + '】，距离大仓鼠王只剩几步之遥。'; },
+          endLowBadge: '🐹 鼠窝装不下啦',
+          endLowTitle: '小仓鼠溢出来啦！',
+          endLowDesc: function (name) { return '本局最高合成到【' + name + '】，记得把大团子靠边放、小团子放上面哦。'; },
+          tiers: ['瓜子仁', '迷你米团', '布丁鼠', '三线银狐', '紫仓团子', '奶茶熊', '金丝熊', '麻薯肥仓', '草莓大福鼠', '芒果糯米糍', '大仓鼠王']
+        },
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'Merge Big Hamster 🐹',
+          langLabel: '🌐 EN',
+          title: '🐹 Merge Big Hamster',
+          subtitle: 'Drop & merge squishy hamsters into the King',
+          score: 'Score',
+          best: 'Best',
+          next: 'Next',
+          hint: 'Drag or Arrow keys to aim, tap or Space to drop & merge!',
+          shake: function (n) { return '🫧 Shake (' + n + ')'; },
+          evoTitle: 'Hamster Evolution',
+          unlocked: function (a, b) { return 'Unlocked ' + a + ' / ' + b; },
+          playAgain: 'Play Again 🐹',
+          toastRestart: '🐹 Fresh hamster jar ready!',
+          toastShake: '🫧 Gave the jar a gentle shake!',
+          toastKing: '👑 You merged the Ultimate Hamster King!',
+          toastDoubleKing: '👑 LEGENDARY! Double Hamster King merge!',
+          toastUnlock: function (name) { return '✨ Unlocked: ' + name + '!'; },
+          comboTag: function (n) { return ' Combo x' + n; },
+          doubleKingFloat: function (pts) { return '👑 DOUBLE KING +' + pts; },
+          dangerWarn: function (sec) { return '⚠️ Danger ' + sec + 's'; },
+          ptsSuffix: ' pts',
+          endKingBadge: '👑 Hamster King Master',
+          endKingTitle: 'Peak Roundness Achieved!',
+          endKingDesc: 'You merged the Ultimate Hamster King! The jar is overflowing with fluff.',
+          endHighBadge: '✨ Pro Hamster Squisher',
+          endHighTitle: 'So Close to the King!',
+          endHighDesc: function (name) { return 'Highest reached: ' + name + '. Just a few merges away from the crown!'; },
+          endLowBadge: '🐹 Jar Overflowed',
+          endLowTitle: 'Too Many Hamsters!',
+          endLowDesc: function (name) { return 'Highest reached: ' + name + '. Tip: tuck big chonks in the corners!'; },
+          tiers: ['Seed', 'Mini Robo', 'Pudding', 'Pearl White', 'Sapphire', 'Milk Tea', 'Golden Bear', 'Mochi Chonk', 'Berry Mochi', 'Mango Mochi', 'Hamster King']
+        },
+        ja: {
+          htmlLang: 'ja',
+          pageTitle: 'ハムスター合体ゲーム 🐹',
+          langLabel: '🌐 日本語',
+          title: '🐹 ハムスター合体',
+          subtitle: '種からもちもちハムスター王まで合体しよう',
+          score: 'スコア',
+          best: 'ベスト',
+          next: 'つぎ',
+          hint: '左右でねらってタップ / スペースで落とそう！同じハム同士で合体',
+          shake: function (n) { return '🫧 ゆらす (' + n + ')'; },
+          evoTitle: 'ハムスター進化図鑑',
+          unlocked: function (a, b) { return '図鑑 ' + a + ' / ' + b; },
+          playAgain: 'もう一回あそぶ 🐹',
+          toastRestart: '🐹 あたらしいおうちを用意したよ！',
+          toastShake: '🫧 ビンを軽くゆらしたよ！',
+          toastKing: '👑 ついにハムスター王が誕生！もちもち！',
+          toastDoubleKing: '👑 伝説！ダブルハムスター王合体！',
+          toastUnlock: function (name) { return '✨ 新発見：' + name + '！'; },
+          comboTag: function (n) { return ' コンボx' + n; },
+          doubleKingFloat: function (pts) { return '👑 王合体 +' + pts; },
+          dangerWarn: function (sec) { return '⚠️ あぶない ' + sec + 's'; },
+          ptsSuffix: '点',
+          endKingBadge: '👑 ハムスター王マスター',
+          endKingTitle: '究極のもちもち達成！',
+          endKingDesc: '最終形態【ハムスター王】の合体に成功！最高のビンになりました。',
+          endHighBadge: '✨ もちもち名人',
+          endHighTitle: '王様まであと少し！',
+          endHighDesc: function (name) { return '最高進化：【' + name + '】。王冠までもう一歩です！'; },
+          endLowBadge: '🐹 いっぱいになったよ',
+          endLowTitle: 'ハムスターがあふれた！',
+          endLowDesc: function (name) { return '最高進化：【' + name + '】。大きい子を端に置くと合体しやすいよ。'; },
+          tiers: ['ひまわりの種', 'ミニロボ', 'プディング', 'パールホワイト', 'ブルーサファイア', 'ミルクティー', 'キンクマ', 'おもちハム', 'いちご大福', 'マンゴーもち', 'ハムスター王']
+        },
+        es: {
+          htmlLang: 'es',
+          pageTitle: 'Fusión de Hámsters 🐹',
+          langLabel: '🌐 ES',
+          title: '🐹 Fusión de Hámsters',
+          subtitle: 'Combina hámsters hasta crear al Rey Hámster',
+          score: 'Puntos',
+          best: 'Récord',
+          next: 'Sig.',
+          hint: 'Arrastra o usa flechas para apuntar, toca o Espacio para soltar',
+          shake: function (n) { return '🫧 Agitar (' + n + ')'; },
+          evoTitle: 'Evolución Hámster',
+          unlocked: function (a, b) { return 'Desbloqueado ' + a + ' / ' + b; },
+          playAgain: 'Jugar otra vez 🐹',
+          toastRestart: '🐹 ¡Frasco nuevo listo!',
+          toastShake: '🫧 ¡Agitaste suavemente el frasco!',
+          toastKing: '👑 ¡Creaste al Rey Hámster definitivo!',
+          toastDoubleKing: '👑 ¡LEGENDARIO! ¡Fusión de Doble Rey!',
+          toastUnlock: function (name) { return '✨ Nuevo: ' + name + '!'; },
+          comboTag: function (n) { return ' Combo x' + n; },
+          doubleKingFloat: function (pts) { return '👑 DOBLE REY +' + pts; },
+          dangerWarn: function (sec) { return '⚠️ Peligro ' + sec + 's'; },
+          ptsSuffix: ' pts',
+          endKingBadge: '👑 Maestro Rey Hámster',
+          endKingTitle: '¡Redondez Suprema!',
+          endKingDesc: '¡Lograste fusionar al Rey Hámster definitivo! Pura ternura.',
+          endHighBadge: '✨ Experto en Hámsters',
+          endHighTitle: '¡Casi llegas al Rey!',
+          endHighDesc: function (name) { return 'Máximo alcanzado: ' + name + '. ¡Estuviste muy cerca de la corona!'; },
+          endLowBadge: '🐹 Frasco lleno',
+          endLowTitle: '¡Se desbordaron los hámsters!',
+          endLowDesc: function (name) { return 'Máximo alcanzado: ' + name + '. Consejo: deja los grandes en las esquinas.'; },
+          tiers: ['Semilla', 'Mini Robo', 'Pudín', 'Perla Blanca', 'Zafiro', 'Té con Leche', 'Dorado', 'Mochi Gordo', 'Mochi Fresa', 'Mochi Mango', 'Rey Hámster']
+        }
+      };
+
+      // 11 adorable tiers
       const TIERS = [
-        { name: '瓜子仁',     r: 15,  score: 2,    body: '#7a7572', belly: '#dcd8d3', ear: '#5c5754', cheek: '#f7a6a6', type: 'seed' },
-        { name: '迷你米团',   r: 22,  score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
-        { name: '布丁鼠',     r: 29,  score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
-        { name: '三线银狐',   r: 37,  score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
-        { name: '紫仓团子',   r: 46,  score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
-        { name: '奶茶熊',     r: 56,  score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
-        { name: '金丝熊',     r: 67,  score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
-        { name: '麻薯肥仓',   r: 79,  score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
-        { name: '草莓大福鼠', r: 92,  score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
-        { name: '芒果糯米糍', r: 106, score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
-        { name: '大仓鼠王',   r: 122, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
+        { r: 15,  score: 2,    body: '#7a7572', belly: '#dcd8d3', ear: '#5c5754', cheek: '#f7a6a6', type: 'seed' },
+        { r: 22,  score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
+        { r: 29,  score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
+        { r: 37,  score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
+        { r: 46,  score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
+        { r: 56,  score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
+        { r: 67,  score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
+        { r: 79,  score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
+        { r: 92,  score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
+        { r: 106, score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
+        { r: 122, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
       ];
 
       // DOM elements
@@ -533,9 +697,17 @@
       const stageWrap = document.getElementById('stageWrap');
       const nextCanvas = document.getElementById('nextCanvas');
       const nextCtx = nextCanvas.getContext('2d');
+      const gameTitleEl = document.getElementById('gameTitle');
+      const gameSubtitleEl = document.getElementById('gameSubtitle');
+      const scoreLabelEl = document.getElementById('scoreLabel');
+      const bestLabelEl = document.getElementById('bestLabel');
+      const nextLabelEl = document.getElementById('nextLabel');
+      const hintTextEl = document.getElementById('hintText');
+      const evoTitleEl = document.getElementById('evoTitle');
       const scoreVal = document.getElementById('scoreVal');
       const bestVal = document.getElementById('bestVal');
       const nextName = document.getElementById('nextName');
+      const langBtn = document.getElementById('langBtn');
       const muteBtn = document.getElementById('muteBtn');
       const restartBtn = document.getElementById('restartBtn');
       const shakeBtn = document.getElementById('shakeBtn');
@@ -549,19 +721,38 @@
       const modalDesc = document.getElementById('modalDesc');
       const playAgainBtn = document.getElementById('playAgainBtn');
 
-      // Storage helper
-      function readBest() {
+      // Storage helpers
+      function readStorage(key) {
         try {
-          const v = localStorage.getItem('merge_big_hamster_best');
-          return v ? Math.max(0, parseInt(v, 10) || 0) : 0;
+          return localStorage.getItem(key);
         } catch (e) {
-          return 0;
+          return null;
         }
       }
-      function writeBest(v) {
+      function writeStorage(key, val) {
         try {
-          localStorage.setItem('merge_big_hamster_best', String(v));
+          localStorage.setItem(key, String(val));
         } catch (e) {}
+      }
+
+      function detectInitialLang() {
+        const saved = readStorage('merge_big_hamster_lang');
+        if (saved && I18N[saved]) return saved;
+        const nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('zh') === 0) return 'zh';
+        if (nav.indexOf('ja') === 0) return 'ja';
+        if (nav.indexOf('es') === 0) return 'es';
+        return 'en';
+      }
+
+      let currentLang = detectInitialLang();
+
+      function L() {
+        return I18N[currentLang] || I18N.en;
+      }
+
+      function tierName(idx) {
+        return L().tiers[idx] || I18N.en.tiers[idx];
       }
 
       // Web Audio synthesized cute sounds
@@ -672,7 +863,7 @@
       let particles = [];
       let floatTexts = [];
       let score = 0;
-      let bestScore = readBest();
+      let bestScore = Math.max(0, parseInt(readStorage('merge_big_hamster_best') || '0', 10) || 0);
       let currentTier = 0;
       let nextTier = 1;
       let aimX = WORLD_W / 2;
@@ -683,7 +874,6 @@
       let jarShakeTimer = 0;
       let unlockedTiers = new Set([0]);
       let highestTier = 0;
-      let kingCount = 0;
       let comboCount = 0;
       let comboTimer = 0;
       let dangerTimer = 0;
@@ -694,7 +884,6 @@
       let keysHeld = { left: false, right: false };
       let isPointerDown = false;
 
-      // Toast helper
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add('show');
@@ -704,7 +893,27 @@
         }, 1800);
       }
 
-      // Pick random low-tier hamster to spawn (0..4, weighted toward smaller)
+      function applyLanguage() {
+        const lang = L();
+        document.documentElement.lang = lang.htmlLang;
+        document.title = lang.pageTitle;
+        langBtn.textContent = lang.langLabel;
+        gameTitleEl.textContent = lang.title;
+        gameSubtitleEl.textContent = lang.subtitle;
+        scoreLabelEl.textContent = lang.score;
+        bestLabelEl.textContent = lang.best;
+        nextLabelEl.textContent = lang.next;
+        hintTextEl.textContent = lang.hint;
+        evoTitleEl.textContent = lang.evoTitle;
+        playAgainBtn.textContent = lang.playAgain;
+        nextName.textContent = tierName(nextTier);
+        updateHUD();
+        updateEvoStrip(null);
+        if (gameOver) {
+          populateGameOverModal();
+        }
+      }
+
       function pickSpawnTier() {
         const maxSpawn = Math.min(4, Math.max(2, highestTier));
         const weights = [30, 28, 22, 13, 7].slice(0, maxSpawn + 1);
@@ -718,7 +927,6 @@
         return 0;
       }
 
-      // Draw a cute hamster of given tier centered at (0,0) with radius r
       function drawHamster(c, tierIndex, r, opts) {
         const t = TIERS[tierIndex];
         const blink = opts && opts.blink;
@@ -730,7 +938,6 @@
         c.scale(scaleX, scaleY);
 
         if (t.type === 'seed') {
-          // Cute sunflower seed
           c.beginPath();
           c.ellipse(0, 0, r * 0.88, r, 0, 0, Math.PI * 2);
           c.fillStyle = t.body;
@@ -739,7 +946,6 @@
           c.strokeStyle = '#4e4946';
           c.stroke();
 
-          // White stripes
           c.strokeStyle = t.belly;
           c.lineWidth = Math.max(1.6, r * 0.14);
           c.beginPath();
@@ -749,7 +955,6 @@
           c.quadraticCurveTo(r * 0.45, 0, r * 0.25, r * 0.68);
           c.stroke();
 
-          // Tiny eyes & blush
           c.fillStyle = '#2d241e';
           c.beginPath();
           c.arc(-r * 0.22, -r * 0.05, r * 0.11, 0, Math.PI * 2);
@@ -764,7 +969,6 @@
           return;
         }
 
-        // Cute round ears (drawn behind head)
         const earOffsetX = r * 0.64;
         const earOffsetY = -r * 0.68;
         const earR = r * 0.29;
@@ -783,7 +987,6 @@
           c.fill();
         });
 
-        // Main squishy round body with soft radial highlight
         const grad = c.createRadialGradient(-r * 0.28, -r * 0.32, r * 0.1, 0, 0, r);
         grad.addColorStop(0, '#ffffff');
         grad.addColorStop(0.22, t.body);
@@ -797,21 +1000,17 @@
         c.strokeStyle = '#6b4528';
         c.stroke();
 
-        // Soft cream belly / lower face patch
         c.beginPath();
         c.ellipse(0, r * 0.25, r * 0.72, r * 0.56, 0, 0, Math.PI * 2);
         c.fillStyle = t.belly;
         c.fill();
 
-        // Pattern per species
         if (t.type === 'silver') {
-          // Grey dorsal stripe on forehead
           c.beginPath();
           c.ellipse(0, -r * 0.72, r * 0.14, r * 0.24, 0, 0, Math.PI * 2);
           c.fillStyle = '#9ea3ad';
           c.fill();
         } else if (t.type === 'golden' || t.type === 'milktea') {
-          // Cute forehead fur tufts
           c.strokeStyle = '#9a6234';
           c.lineWidth = Math.max(1.5, r * 0.05);
           c.lineCap = 'round';
@@ -822,7 +1021,6 @@
           c.lineTo(r * 0.04, -r * 0.62);
           c.stroke();
         } else if (t.type === 'mochi' || t.type === 'mango') {
-          // Little green leaf on top
           c.save();
           c.translate(0, -r * 0.92);
           c.rotate(-0.3);
@@ -835,7 +1033,6 @@
           c.stroke();
           c.restore();
         } else if (t.type === 'strawberry') {
-          // Cute tiny strawberry cap on head
           c.beginPath();
           c.moveTo(-r * 0.34, -r * 0.85);
           c.quadraticCurveTo(0, -r * 1.18, r * 0.34, -r * 0.85);
@@ -845,14 +1042,12 @@
           c.strokeStyle = '#8b2f45';
           c.lineWidth = Math.max(1.3, r * 0.035);
           c.stroke();
-          // Green leaves
           c.fillStyle = '#5eb857';
           c.beginPath();
           c.arc(-r * 0.12, -r * 0.96, r * 0.09, 0, Math.PI * 2);
           c.arc(r * 0.12, -r * 0.96, r * 0.09, 0, Math.PI * 2);
           c.fill();
         } else if (t.type === 'king') {
-          // Golden crown!
           c.save();
           c.translate(0, -r * 0.92);
           c.beginPath();
@@ -869,7 +1064,6 @@
           c.lineWidth = Math.max(1.6, r * 0.035);
           c.strokeStyle = '#9c6b14';
           c.stroke();
-          // Gem in crown
           c.beginPath();
           c.arc(0, -r * 0.1, r * 0.055, 0, Math.PI * 2);
           c.fillStyle = '#ff5277';
@@ -877,7 +1071,6 @@
           c.restore();
         }
 
-        // Rosy puffy cheeks
         c.fillStyle = t.cheek;
         c.globalAlpha = 0.65;
         c.beginPath();
@@ -886,7 +1079,6 @@
         c.fill();
         c.globalAlpha = 1;
 
-        // Eyes
         const eyeX = r * 0.32;
         const eyeY = -r * 0.12;
         const eyeR = Math.max(2, r * 0.115);
@@ -895,7 +1087,6 @@
         c.lineCap = 'round';
 
         if (blink || t.type === 'pudding') {
-          // Cute happy curved eyes
           c.lineWidth = Math.max(1.6, r * 0.055);
           [-1, 1].forEach(function (side) {
             c.beginPath();
@@ -907,7 +1098,6 @@
             c.beginPath();
             c.arc(side * eyeX, eyeY, eyeR, 0, Math.PI * 2);
             c.fill();
-            // Eye sparkle
             c.fillStyle = '#ffffff';
             c.beginPath();
             c.arc(side * eyeX - eyeR * 0.3, eyeY - eyeR * 0.3, eyeR * 0.36, 0, Math.PI * 2);
@@ -916,13 +1106,11 @@
           });
         }
 
-        // Tiny pink nose
         c.fillStyle = '#ff7b89';
         c.beginPath();
         c.ellipse(0, r * 0.02, r * 0.09, r * 0.065, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Cute 'w' mouth (or open happy mouth when excited)
         c.strokeStyle = '#5a3821';
         c.lineWidth = Math.max(1.4, r * 0.048);
         if (excited) {
@@ -939,7 +1127,6 @@
           c.stroke();
         }
 
-        // Tiny paws tucked on belly
         c.fillStyle = '#f8c3be';
         c.strokeStyle = '#8b5a3c';
         c.lineWidth = Math.max(1.1, r * 0.035);
@@ -950,7 +1137,6 @@
           c.stroke();
         });
 
-        // Whiskers for larger tiers
         if (tierIndex >= 4) {
           c.strokeStyle = 'rgba(107, 69, 40, 0.55)';
           c.lineWidth = Math.max(1.1, r * 0.025);
@@ -967,24 +1153,21 @@
         c.restore();
       }
 
-      // Render Next Preview
       function renderNextPreview() {
         nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
         nextCtx.save();
         nextCtx.translate(nextCanvas.width / 2, nextCanvas.height / 2 + 3);
         drawHamster(nextCtx, nextTier, 28, {});
         nextCtx.restore();
-        nextName.textContent = TIERS[nextTier].name;
+        nextName.textContent = tierName(nextTier);
       }
 
-      // Build Evolution Chart Strip
       function buildEvoStrip() {
         evoList.innerHTML = '';
         TIERS.forEach(function (t, idx) {
           const item = document.createElement('div');
           item.className = 'evo-item' + (unlockedTiers.has(idx) ? ' unlocked' : '');
           item.dataset.tier = String(idx);
-          item.title = (idx + 1) + '. ' + t.name + ' (+' + t.score + '分)';
 
           const c = document.createElement('canvas');
           c.className = 'evo-dot';
@@ -1008,9 +1191,11 @@
       }
 
       function updateEvoStrip(newestTier) {
+        const lang = L();
         const items = evoList.querySelectorAll('.evo-item');
         items.forEach(function (el) {
           const idx = parseInt(el.dataset.tier, 10);
+          el.title = (idx + 1) + '. ' + tierName(idx) + ' (+' + TIERS[idx].score + lang.ptsSuffix + ')';
           if (unlockedTiers.has(idx)) {
             el.classList.add('unlocked');
           } else {
@@ -1023,21 +1208,21 @@
             }, 600);
           }
         });
-        unlockCount.textContent = '已解锁 ' + unlockedTiers.size + ' / ' + TIERS.length;
+        unlockCount.textContent = lang.unlocked(unlockedTiers.size, TIERS.length);
       }
 
       function updateHUD() {
+        const lang = L();
         scoreVal.textContent = String(score);
         if (score > bestScore) {
           bestScore = score;
-          writeBest(bestScore);
+          writeStorage('merge_big_hamster_best', bestScore);
         }
         bestVal.textContent = String(bestScore);
-        shakeBtn.textContent = '🫧 晃一下 (' + shakesLeft + ')';
+        shakeBtn.textContent = lang.shake(shakesLeft);
         shakeBtn.disabled = gameOver || shakesLeft <= 0 || bodies.length === 0;
       }
 
-      // Spawn burst particles
       function spawnParticles(x, y, color, count, isKing) {
         const palette = isKing
           ? ['#ffd747', '#ff7480', '#7be382', '#70cfff', '#fff2be']
@@ -1070,7 +1255,6 @@
         });
       }
 
-      // Clamp aimX inside jar walls for currentTier
       function clampAimX(x) {
         const r = TIERS[currentTier].r;
         const minX = WALL_PAD + r + 2;
@@ -1078,7 +1262,6 @@
         return Math.max(minX, Math.min(maxX, x));
       }
 
-      // Drop current hamster
       function dropCurrentHamster() {
         if (gameOver || !canDrop || dropCooldown > 0) return;
         ensureAudio();
@@ -1097,8 +1280,7 @@
           omega: 0,
           age: 0,
           popTimer: 0.16,
-          blinkTimer: 1.5 + Math.random() * 3.5,
-          merging: false
+          blinkTimer: 1.5 + Math.random() * 3.5
         });
 
         unlockedTiers.add(currentTier);
@@ -1115,7 +1297,6 @@
         updateHUD();
       }
 
-      // Shake Jar skill
       function triggerJarShake() {
         if (gameOver || shakesLeft <= 0 || bodies.length === 0) return;
         ensureAudio();
@@ -1128,11 +1309,10 @@
           b.vy -= 140 + Math.random() * 140;
           b.omega += (Math.random() - 0.5) * 6;
         }
-        showToast('🫧 晃了一下鼠窝，圆团子滚起来啦！');
+        showToast(L().toastShake);
         updateHUD();
       }
 
-      // Physics step
       function stepPhysics(dt) {
         const gravity = 980;
         const substeps = 8;
@@ -1141,7 +1321,6 @@
         const mergedIds = new Set();
 
         for (let s = 0; s < substeps; s++) {
-          // Integrate
           for (let i = 0; i < bodies.length; i++) {
             const b = bodies[i];
             b.vy += gravity * sdt;
@@ -1149,12 +1328,10 @@
             b.y += b.vy * sdt;
             b.angle += b.omega * sdt;
 
-            // Gentle air damping
             b.vx *= 0.9992;
             b.vy *= 0.9995;
             b.omega *= 0.992;
 
-            // Floor & wall collisions
             if (b.y + b.r > FLOOR_Y) {
               b.y = FLOOR_Y - b.r;
               if (b.vy > 0) b.vy = -b.vy * 0.18;
@@ -1170,7 +1347,6 @@
             }
           }
 
-          // Pairwise circle collisions & merge detection
           for (let i = 0; i < bodies.length; i++) {
             const a = bodies[i];
             if (mergedIds.has(a.id)) continue;
@@ -1184,7 +1360,6 @@
               const minDist = a.r + b.r;
 
               if (distSq < minDist * minDist) {
-                // Same tier -> merge!
                 if (a.tier === b.tier) {
                   mergedIds.add(a.id);
                   mergedIds.add(b.id);
@@ -1201,14 +1376,12 @@
                 const massB = b.r * b.r;
                 const invSum = 1 / (massA + massB);
 
-                // Positional separation
                 const corr = overlap * 0.85;
                 a.x -= nx * corr * (massB * invSum);
                 a.y -= ny * corr * (massB * invSum);
                 b.x += nx * corr * (massA * invSum);
                 b.y += ny * corr * (massA * invSum);
 
-                // Relative velocity impulse
                 const rvx = b.vx - a.vx;
                 const rvy = b.vy - a.vy;
                 const velAlongNormal = rvx * nx + rvy * ny;
@@ -1224,7 +1397,6 @@
                   b.vx += ix / massB;
                   b.vy += iy / massB;
 
-                  // Tangential friction & spin
                   const tx = -ny;
                   const ty = nx;
                   const vt = rvx * tx + rvy * ty;
@@ -1242,8 +1414,8 @@
           }
         }
 
-        // Process merges
         if (pendingMerges.length > 0) {
+          const lang = L();
           bodies = bodies.filter(function (b) {
             return !mergedIds.has(b.id);
           });
@@ -1258,13 +1430,11 @@
             comboTimer = 1.35;
 
             if (a.tier === TIERS.length - 1) {
-              // Two Ultimate Kings merged -> Super Celebration!
               const bonus = 4096;
               score += bonus;
-              kingCount++;
               spawnParticles(mx, my, '#ffd747', 34, true);
-              spawnFloatText(mx, my - 12, '👑 双王合体 +' + bonus, '#e66b38', 22);
-              showToast('👑 传说诞生！两只大仓鼠王合体啦！');
+              spawnFloatText(mx, my - 12, lang.doubleKingFloat(bonus), '#e66b38', 21);
+              showToast(lang.toastDoubleKing);
               playMergeSound(TIERS.length - 1, comboCount + 2);
             } else {
               const newTier = a.tier + 1;
@@ -1284,8 +1454,7 @@
                 omega: (a.omega + b.omega) * 0.3,
                 age: 0.8,
                 popTimer: 0.28,
-                blinkTimer: 2 + Math.random() * 3,
-                merging: false
+                blinkTimer: 2 + Math.random() * 3
               });
 
               const comboBonus = comboCount > 1 ? Math.round(nt.score * (comboCount - 1) * 0.25) : 0;
@@ -1298,15 +1467,14 @@
               if (isNew) {
                 updateEvoStrip(newTier);
                 if (newTier === TIERS.length - 1) {
-                  kingCount++;
-                  showToast('👑 恭喜合成终极大仓鼠王！太糯叽叽了！');
+                  showToast(lang.toastKing);
                 } else if (newTier >= 7) {
-                  showToast('✨ 解锁新形态：' + nt.name + '！');
+                  showToast(lang.toastUnlock(tierName(newTier)));
                 }
               }
 
               spawnParticles(clampedX, clampedY, nt.body, newTier >= 8 ? 22 : 12, newTier === TIERS.length - 1);
-              const label = comboCount > 1 ? ('+' + gained + ' 连击x' + comboCount) : ('+' + gained);
+              const label = comboCount > 1 ? ('+' + gained + lang.comboTag(comboCount)) : ('+' + gained);
               spawnFloatText(clampedX, clampedY - nt.r * 0.4, label, newTier >= 8 ? '#d94d5a' : '#e66b38', newTier >= 8 ? 20 : 16);
               playMergeSound(newTier, comboCount);
             }
@@ -1314,7 +1482,6 @@
           updateHUD();
         }
 
-        // Update timers & check danger line
         let anyOverDanger = false;
         for (let i = 0; i < bodies.length; i++) {
           const b = bodies[i];
@@ -1338,33 +1505,35 @@
         }
       }
 
+      function populateGameOverModal() {
+        const lang = L();
+        const topName = tierName(highestTier);
+        finalScoreEl.textContent = String(score);
+        if (highestTier === TIERS.length - 1) {
+          modalBadge.textContent = lang.endKingBadge;
+          modalTitle.textContent = lang.endKingTitle;
+          modalDesc.textContent = lang.endKingDesc;
+        } else if (highestTier >= 7) {
+          modalBadge.textContent = lang.endHighBadge;
+          modalTitle.textContent = lang.endHighTitle;
+          modalDesc.textContent = lang.endHighDesc(topName);
+        } else {
+          modalBadge.textContent = lang.endLowBadge;
+          modalTitle.textContent = lang.endLowTitle;
+          modalDesc.textContent = lang.endLowDesc(topName);
+        }
+      }
+
       function triggerGameOver() {
         if (gameOver) return;
         gameOver = true;
         playGameOverSound();
         updateHUD();
-
-        const topHamster = TIERS[highestTier].name;
-        finalScoreEl.textContent = String(score);
-        if (highestTier === TIERS.length - 1) {
-          modalBadge.textContent = '👑 仓鼠王养育大师';
-          modalTitle.textContent = '这一窝太圆润啦！';
-          modalDesc.textContent = '成功合出了终极【大仓鼠王】，满罐子都是糯叽叽的含金量！';
-        } else if (highestTier >= 7) {
-          modalBadge.textContent = '✨ 资深撸鼠选手';
-          modalTitle.textContent = '差一点点就出王啦！';
-          modalDesc.textContent = '本局最高合成到【' + topHamster + '】，距离大仓鼠王只剩几步之遥。';
-        } else {
-          modalBadge.textContent = '🐹 鼠窝装不下啦';
-          modalTitle.textContent = '小仓鼠溢出来啦！';
-          modalDesc.textContent = '本局最高合成到【' + topHamster + '】，记得把大团子靠边放、小团子放上面哦。';
-        }
-
+        populateGameOverModal();
         gameOverOverlay.classList.add('visible');
         gameOverOverlay.setAttribute('aria-hidden', 'false');
       }
 
-      // Draw entire frame
       function render(nowMs) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = stageWrap.getBoundingClientRect();
@@ -1382,13 +1551,11 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.scale(scaleX, scaleY);
 
-        // Apply subtle jar shake offset
         if (jarShakeTimer > 0) {
           const mag = jarShakeTimer * 18;
           ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag * 0.6);
         }
 
-        // Cozy wood shavings bedding at the bottom
         ctx.fillStyle = '#f3d4a4';
         ctx.fillRect(0, FLOOR_Y - 6, WORLD_W, WORLD_H - FLOOR_Y + 6);
         ctx.fillStyle = '#e7be84';
@@ -1398,7 +1565,6 @@
           ctx.fill();
         }
 
-        // Danger dashed line
         const dangerPulse = dangerTimer > 0 ? (0.55 + 0.45 * Math.sin(nowMs * 0.015)) : 0.35;
         ctx.save();
         ctx.strokeStyle = dangerTimer > 0
@@ -1412,21 +1578,18 @@
         ctx.stroke();
         ctx.restore();
 
-        // Danger countdown warning text
         if (dangerTimer > 0.25 && !gameOver) {
           const rem = Math.max(0, 2.4 - dangerTimer).toFixed(1);
           ctx.fillStyle = 'rgba(233, 78, 78, 0.9)';
-          ctx.font = 'bold 12px "PingFang SC", sans-serif';
+          ctx.font = 'bold 12px "PingFang SC", "Inter", sans-serif';
           ctx.textAlign = 'right';
-          ctx.fillText('⚠️ 警戒 ' + rem + 's', WORLD_W - 14, DANGER_Y - 6);
+          ctx.fillText(L().dangerWarn(rem), WORLD_W - 14, DANGER_Y - 6);
         }
 
-        // Aiming guide & held hamster at top
         if (!gameOver && canDrop) {
           const clampedX = clampAimX(aimX);
           const t = TIERS[currentTier];
 
-          // Vertical dotted drop guide
           ctx.save();
           ctx.strokeStyle = 'rgba(156, 102, 57, 0.28)';
           ctx.lineWidth = 2;
@@ -1437,14 +1600,12 @@
           ctx.stroke();
           ctx.restore();
 
-          // Held hamster preview
           ctx.save();
           ctx.translate(clampedX, SPAWN_Y);
           drawHamster(ctx, currentTier, t.r, { excited: isPointerDown });
           ctx.restore();
         }
 
-        // Draw all physics hamsters
         for (let i = 0; i < bodies.length; i++) {
           const b = bodies[i];
           ctx.save();
@@ -1468,7 +1629,6 @@
           ctx.restore();
         }
 
-        // Draw particles
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           ctx.save();
@@ -1480,12 +1640,11 @@
           ctx.restore();
         }
 
-        // Draw floating score texts
         for (let i = 0; i < floatTexts.length; i++) {
           const ft = floatTexts[i];
           ctx.save();
           ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-          ctx.font = '800 ' + ft.size + 'px "PingFang SC", sans-serif';
+          ctx.font = '800 ' + ft.size + 'px "PingFang SC", "Inter", sans-serif';
           ctx.textAlign = 'center';
           ctx.lineWidth = 3.5;
           ctx.strokeStyle = '#fffaf0';
@@ -1498,14 +1657,12 @@
         ctx.restore();
       }
 
-      // Main loop
       function loop(nowMs) {
         if (!lastTime) lastTime = nowMs;
         const dt = Math.min(0.033, Math.max(0.001, (nowMs - lastTime) / 1000));
         lastTime = nowMs;
 
         if (!gameOver) {
-          // Keyboard aiming
           if (keysHeld.left) aimX = clampAimX(aimX - 280 * dt);
           if (keysHeld.right) aimX = clampAimX(aimX + 280 * dt);
 
@@ -1529,7 +1686,6 @@
           stepPhysics(dt);
         }
 
-        // Update particles & float texts even after game over
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.vy += 320 * dt;
@@ -1550,7 +1706,6 @@
         rafId = requestAnimationFrame(loop);
       }
 
-      // Reset / Start game
       function resetGame() {
         bodies = [];
         particles = [];
@@ -1566,7 +1721,6 @@
         jarShakeTimer = 0;
         unlockedTiers = new Set([0]);
         highestTier = 0;
-        kingCount = 0;
         comboCount = 0;
         comboTimer = 0;
         dangerTimer = 0;
@@ -1578,7 +1732,6 @@
         updateHUD();
       }
 
-      // Pointer & Touch helpers
       function clientXToWorldX(clientX) {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width) return WORLD_W / 2;
@@ -1614,7 +1767,6 @@
         isPointerDown = false;
       });
 
-      // Keyboard controls
       window.addEventListener('keydown', function (e) {
         if (gameOver) {
           if (e.code === 'Space' || e.code === 'Enter') {
@@ -1640,16 +1792,22 @@
         if (e.code === 'ArrowRight' || e.code === 'KeyD') keysHeld.right = false;
       });
 
-      // Buttons
+      langBtn.addEventListener('click', function () {
+        const idx = LANG_ORDER.indexOf(currentLang);
+        currentLang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
+        writeStorage('merge_big_hamster_lang', currentLang);
+        applyLanguage();
+      });
+
       muteBtn.addEventListener('click', function () {
         muted = !muted;
-        muteBtn.textContent = muted ? '🔇 静音' : '🔊 音效';
+        muteBtn.textContent = muted ? '🔇' : '🔊';
         if (!muted) ensureAudio();
       });
 
       restartBtn.addEventListener('click', function () {
         resetGame();
-        showToast('🐹 新的一窝仓鼠准备就绪！');
+        showToast(L().toastRestart);
       });
 
       playAgainBtn.addEventListener('click', function () {
@@ -1667,6 +1825,7 @@
       window.addEventListener('load', function () {
         buildEvoStrip();
         resetGame();
+        applyLanguage();
         if (rafId) cancelAnimationFrame(rafId);
         lastTime = 0;
         rafId = requestAnimationFrame(loop);
