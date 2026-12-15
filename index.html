@@ -229,20 +229,27 @@
     /* Action Bar */
     .action-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 7px;
       background: var(--card-bg);
       border: 2px solid #f2d5ae;
       border-radius: 16px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       box-shadow: 0 4px 12px rgba(156, 102, 57, 0.08);
     }
 
     .hint-text {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-soft);
       line-height: 1.3;
+      text-align: center;
+    }
+
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
     }
 
     .shake-btn {
@@ -250,13 +257,160 @@
       background: linear-gradient(180deg, #ff9d6c 0%, var(--accent) 100%);
       color: #fff;
       font-weight: 800;
-      font-size: 0.8rem;
-      padding: 8px 12px;
+      font-size: 0.76rem;
+      padding: 8px 6px;
       border-radius: 12px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 3px 0 #d56534;
       transition: transform 0.1s ease, filter 0.15s ease;
+      text-align: center;
+    }
+
+    .shake-btn.pick-btn {
+      background: linear-gradient(180deg, #ff8ba7 0%, #f06286 100%);
+      box-shadow: 0 3px 0 #c74264;
+    }
+
+    .shake-btn.pick-btn.active {
+      background: linear-gradient(180deg, #ff5f87 0%, #d93860 100%);
+      box-shadow: 0 0 0 3px rgba(255, 111, 145, 0.35), 0 2px 0 #a12042;
+      transform: translateY(1px);
+    }
+
+    .shake-btn.swap-btn {
+      background: linear-gradient(180deg, #74c7b8 0%, #4da899 100%);
+      box-shadow: 0 3px 0 #347d71;
+    }
+
+    .lb-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f6e4c8;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .lb-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lb-tab.active {
+      background: #fffdf8;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(156, 102, 57, 0.12);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .ach-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      border: 1.5px solid #ead4b5;
+      background: #f8efe0;
+      opacity: 0.68;
+    }
+
+    .ach-item.unlocked {
+      background: linear-gradient(90deg, #fff8dc 0%, #fffdf8 100%);
+      border-color: #f2c35b;
+      opacity: 1;
+    }
+
+    .ach-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff3d6;
+      border: 1.5px solid #ecc676;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ach-item:not(.unlocked) .ach-icon {
+      background: #ece0ce;
+      border-color: #d7c3a8;
+      filter: grayscale(0.9);
+    }
+
+    .ach-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .ach-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .ach-desc {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    .ach-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.94);
+      background: linear-gradient(90deg, #fff5cc 0%, #ffe28a 50%, #fff5cc 100%);
+      border: 2px solid #e6a825;
+      color: #5a340b;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(138, 86, 16, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
+      z-index: 22;
+      white-space: nowrap;
+      max-width: 94%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ach-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .shake-btn:hover:not(:disabled) {
@@ -419,6 +573,490 @@
       box-shadow: 0 2px 0 #d56534;
     }
 
+    /* Leaderboard Modal */
+    .lb-modal {
+      width: 100%;
+      max-width: 350px;
+      max-height: 88%;
+      background: #fffaf0;
+      border: 3px solid var(--wood-light);
+      border-radius: 22px;
+      padding: 16px 15px;
+      box-shadow: 0 18px 40px rgba(65, 38, 18, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lb-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .lb-close {
+      border: 2px solid #ecd0aa;
+      background: #fff4e2;
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-nick-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff3df;
+      border: 1.5px solid #f0d2a8;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .lb-nick-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #e7c292;
+      background: #fffdf8;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .lb-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+      min-height: 110px;
+      max-height: 210px;
+    }
+
+    .lb-empty {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      padding: 28px 12px;
+      line-height: 1.5;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf8;
+      border: 1.5px solid #f2d9b6;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .lb-row.top1 {
+      background: linear-gradient(90deg, #fff6d6 0%, #fffdf5 100%);
+      border-color: #f3c65f;
+    }
+
+    .lb-row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .lb-rank {
+      width: 22px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    .lb-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lb-name {
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    .lb-sub {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+    }
+
+    .lb-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      background: #ffe8d6;
+      color: #c85b2b;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 4px;
+      font-weight: 700;
+    }
+
+    .lb-score {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lb-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .lb-btn {
+      border: 2px solid #ecd0aa;
+      background: #fff5e4;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .lb-btn.primary {
+      border: none;
+      background: linear-gradient(180deg, #ff9d6c 0%, var(--accent) 100%);
+      color: #fff;
+      box-shadow: 0 3px 0 #d56534;
+    }
+
+    .lb-import-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #fff4e0;
+      border: 1.5px dashed #e2b882;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .lb-import-box.open {
+      display: flex;
+    }
+
+    .lb-import-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 2px solid #ecd0aa;
+      background: #fff6e6;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    /* Hamster King Celebration Overlay */
+    .king-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 241, 184, 0.78) 0%, rgba(112, 62, 26, 0.66) 100%);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .king-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .king-card {
+      position: relative;
+      width: 100%;
+      max-width: 318px;
+      background: linear-gradient(180deg, #fffdf5 0%, #fff4db 62%, #ffe7c2 100%);
+      border: 3.5px solid #f4c353;
+      border-radius: 28px;
+      padding: 24px 18px 18px;
+      text-align: center;
+      box-shadow:
+        0 0 0 5px rgba(255, 232, 158, 0.55),
+        0 18px 42px rgba(102, 56, 16, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: scale(0.84) translateY(14px);
+      transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+      overflow: visible;
+    }
+
+    .king-overlay.visible .king-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .king-crown-float {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.1rem;
+      filter: drop-shadow(0 4px 8px rgba(217, 146, 20, 0.45));
+      animation: kingCrownBob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes kingCrownBob {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-4deg); }
+      50% { transform: translateX(-50%) translateY(-6px) rotate(4deg); }
+    }
+
+    .king-sparkle {
+      position: absolute;
+      font-size: 1.05rem;
+      pointer-events: none;
+      animation: kingTwinkle 1.8s ease-in-out infinite;
+    }
+
+    .king-sparkle.s1 { top: 12px; left: 16px; animation-delay: 0s; }
+    .king-sparkle.s2 { top: 14px; right: 16px; animation-delay: 0.45s; }
+    .king-sparkle.s3 { bottom: 68px; left: 14px; animation-delay: 0.9s; }
+    .king-sparkle.s4 { bottom: 72px; right: 14px; animation-delay: 1.35s; }
+
+    @keyframes kingTwinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.88) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.22) rotate(12deg); }
+    }
+
+    .king-portrait-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+
+    .king-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 215, 86, 0.42) 0deg 15deg,
+        rgba(255, 245, 204, 0.1) 15deg 30deg
+      );
+      animation: kingSpin 10s linear infinite;
+    }
+
+    @keyframes kingSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #kingPortraitCanvas {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      z-index: 2;
+    }
+
+    .king-ribbon {
+      background: linear-gradient(90deg, #ff7f96 0%, #ff9a62 50%, #ff7f96 100%);
+      color: #fffdf8;
+      font-size: 1.04rem;
+      font-weight: 900;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(235, 102, 118, 0.34);
+      letter-spacing: 0.4px;
+    }
+
+    .king-sub {
+      margin: 2px 0 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #8c5526;
+      line-height: 1.45;
+    }
+
+    .king-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #ffd159 0%, #f5a623 100%);
+      color: #5a320d;
+      font-size: 0.96rem;
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #c97f10;
+    }
+
+    .king-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #c97f10;
+    }
+
+    .evo-item {
+      cursor: pointer;
+    }
+
+    .evo-item:active {
+      transform: scale(0.92);
+    }
+
+    /* Hamster Dex Entry Modal */
+    .dex-card {
+      position: relative;
+      width: 100%;
+      max-width: 316px;
+      background: linear-gradient(180deg, #fffdf8 0%, #fff4e1 100%);
+      border: 3px solid var(--wood-light);
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(65, 38, 18, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dex-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dex-status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffebd9;
+      color: var(--accent-dark);
+    }
+
+    .dex-status-badge.locked {
+      background: #efe3d2;
+      color: var(--text-soft);
+    }
+
+    .dex-portrait-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 35%, #ffeccf 100%);
+      border: 2.5px solid #f2d5ae;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+
+    #dexPortraitCanvas {
+      width: 104px;
+      height: 104px;
+      display: block;
+    }
+
+    .dex-name {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .dex-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #fff0df;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .dex-bio {
+      margin: 4px 0 6px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid #f2d9b6;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .dex-nav-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dex-nav-btn {
+      flex: 1;
+      border: 2px solid #ecd0aa;
+      background: #fff6e6;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .dex-nav-btn:active {
+      transform: scale(0.96);
+    }
+
     /* Toast */
     .toast {
       position: absolute;
@@ -471,6 +1109,7 @@
         <div id="gameSubtitle" class="subtitle">从瓜子仁一路合成糯叽叽大仓鼠王</div>
       </div>
       <div class="controls-row">
+        <button id="lbBtn" class="icon-btn" type="button" title="Leaderboard">🏆</button>
         <button id="langBtn" class="icon-btn" type="button" title="Switch Language">🌐 中文</button>
         <button id="muteBtn" class="icon-btn" type="button" title="Sound">🔊</button>
         <button id="restartBtn" class="icon-btn" type="button" title="Restart">↻</button>
@@ -498,6 +1137,7 @@
     <div class="stage-wrap" id="stageWrap">
       <canvas id="gameCanvas"></canvas>
       <div id="toast" class="toast"></div>
+      <div id="achBanner" class="ach-banner"></div>
       <div id="gameOverOverlay" class="overlay" aria-hidden="true">
         <div class="modal">
           <span id="modalBadge" class="modal-badge">鼠窝溢出来啦</span>
@@ -505,13 +1145,87 @@
           <div id="finalScore" class="modal-score">0</div>
           <p id="modalDesc" class="modal-desc"></p>
           <button id="playAgainBtn" class="primary-btn" type="button">再来一窝 🐹</button>
+          <button id="endLbBtn" class="secondary-btn" type="button">🏆 查看排行榜</button>
+        </div>
+      </div>
+
+      <div id="lbOverlay" class="overlay" aria-hidden="true">
+        <div class="lb-modal">
+          <div class="lb-head">
+            <h2 id="lbTitle" class="lb-title">🏆 荣耀殿堂</h2>
+            <button id="lbCloseBtn" class="lb-close" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="lb-tabs">
+            <button id="tabLbBtn" class="lb-tab active" type="button">🏆 排行榜</button>
+            <button id="tabAchBtn" class="lb-tab" type="button">🏅 成就 (0/8)</button>
+          </div>
+          <div id="paneLb" class="tab-pane active">
+            <div class="lb-nick-row">
+              <span id="lbNickLabel">我的昵称</span>
+              <input id="playerNameInput" class="lb-nick-input" type="text" maxlength="16" placeholder="输入昵称" />
+            </div>
+            <div id="lbList" class="lb-list"></div>
+            <div id="lbImportBox" class="lb-import-box">
+              <div class="lb-import-row">
+                <input id="lbImportInput" class="lb-nick-input" type="text" placeholder="粘贴战绩码，或输入 昵称 分数" />
+                <button id="lbImportConfirmBtn" class="lb-btn primary" type="button" style="padding:5px 12px;">导入</button>
+              </div>
+            </div>
+            <div class="lb-actions">
+              <button id="lbCopyBtn" class="lb-btn primary" type="button">📋 复制战绩晒分</button>
+              <button id="lbImportToggleBtn" class="lb-btn" type="button">➕ 导入朋友战绩</button>
+            </div>
+          </div>
+          <div id="paneAch" class="tab-pane">
+            <div id="achList" class="ach-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kingCelebOverlay" class="king-overlay" aria-hidden="true">
+        <div class="king-card">
+          <div class="king-crown-float">👑</div>
+          <span class="king-sparkle s1">🌸</span>
+          <span class="king-sparkle s2">✨</span>
+          <span class="king-sparkle s3">⭐</span>
+          <span class="king-sparkle s4">💖</span>
+          <div class="king-portrait-wrap">
+            <div class="king-halo"></div>
+            <canvas id="kingPortraitCanvas" width="272" height="272"></canvas>
+          </div>
+          <div id="kingRibbonText" class="king-ribbon">🎉 恭喜合成大仓鼠王！🎉</div>
+          <p id="kingSubText" class="king-sub">糯叽叽终极形态达成 · 全场鼠鼠为你鼓掌 ✨</p>
+          <button id="kingContinueBtn" class="king-btn" type="button">继续冲分 🐹✨</button>
+        </div>
+      </div>
+
+      <div id="dexOverlay" class="overlay" aria-hidden="true">
+        <div class="dex-card">
+          <div class="dex-top-row">
+            <span id="dexBadge" class="dex-status-badge">✨ 已解锁</span>
+            <button id="dexCloseBtn" class="lb-close" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="dex-portrait-box">
+            <canvas id="dexPortraitCanvas" width="208" height="208"></canvas>
+          </div>
+          <h3 id="dexName" class="dex-name">瓜子仁</h3>
+          <div id="dexMeta" class="dex-meta">No.01 · 合成 +2 分</div>
+          <p id="dexBio" class="dex-bio"></p>
+          <div class="dex-nav-row">
+            <button id="dexPrevBtn" class="dex-nav-btn" type="button">‹ 上一只</button>
+            <button id="dexNextBtn" class="dex-nav-btn" type="button">下一只 ›</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="action-bar">
       <div id="hintText" class="hint-text">滑动或方向键瞄准，点击 / 空格投放，相同仓鼠相撞即可合体</div>
-      <button id="shakeBtn" class="shake-btn" type="button">🫧 晃一下 (3)</button>
+      <div class="tools-row">
+        <button id="shakeBtn" class="shake-btn" type="button">🫧 晃一下 (3)</button>
+        <button id="pickBtn" class="shake-btn pick-btn" type="button">🥢 夹走 (1)</button>
+        <button id="swapBtn" class="shake-btn swap-btn" type="button">🔄 换一只 (2)</button>
+      </div>
     </div>
 
     <div class="evo-card">
@@ -571,7 +1285,65 @@
           endLowBadge: '🐹 鼠窝装不下啦',
           endLowTitle: '小仓鼠溢出来啦！',
           endLowDesc: function (name) { return '本局最高合成到【' + name + '】，记得把大团子靠边放、小团子放上面哦。'; },
-          tiers: ['瓜子仁', '迷你米团', '布丁鼠', '三线银狐', '紫仓团子', '奶茶熊', '金丝熊', '麻薯肥仓', '草莓大福鼠', '芒果糯米糍', '大仓鼠王']
+          tiers: ['瓜子仁', '迷你米团', '布丁鼠', '三线银狐', '紫仓团子', '奶茶熊', '金丝熊', '麻薯肥仓', '草莓大福鼠', '芒果糯米糍', '大仓鼠王'],
+          lbTitle: '🏆 仓鼠荣耀排行榜',
+          lbNick: '我的昵称',
+          lbDefaultNick: '仓鼠饲养员',
+          lbEmpty: '还没有上榜记录，完成一局或导入朋友战绩码就能一起 PK 啦 🐹',
+          lbCopy: '📋 复制战绩晒分',
+          lbImportToggle: '➕ 导入朋友战绩',
+          lbImportPlaceholder: '粘贴战绩码，或输入 昵称 分数',
+          lbImportBtn: '导入',
+          lbFriendTag: '朋友',
+          lbViewBtn: '🏆 查看排行榜',
+          lbCopiedToast: '📋 战绩已复制！快发给朋友炫耀吧 ✨',
+          lbNoScoreToast: '先玩一局打出分数再复制战绩哦 🐹',
+          lbImportedToast: '🎉 已加入排行榜！',
+          lbImportErrToast: '格式没识别到，请粘贴战绩码或输入“昵称 分数”',
+          kingRibbon: '🎉 恭喜合成大仓鼠王！🎉',
+          kingSub: '糯叽叽终极形态达成 · 全场鼠鼠为你鼓掌 ✨',
+          kingDoubleRibbon: '👑 传说！双大仓鼠王合体！👑',
+          kingDoubleSub: '满屏金光闪闪 · 你已经是仓鼠界传奇大师 ✨',
+          kingContinue: '继续冲分 🐹✨',
+          dexUnlocked: '✨ 已解锁',
+          dexLocked: '🔒 尚未解锁',
+          pick: function (n) { return '🥢 夹走 (' + n + ')'; },
+          pickActive: '🥢 点选要夹走的鼠',
+          swap: function (n) { return '🔄 换一只 (' + n + ')'; },
+          toastPickMode: '🥢 请点一下罐子里想夹走的鼠鼠（再点按钮可取消）',
+          toastPicked: function (name) { return '🥢 成功夹走【' + name + '】，危机解除！'; },
+          toastSwapped: function (name) { return '🔄 换成【' + name + '】上场啦！'; },
+          tabLb: '🏆 排行榜',
+          tabAch: function (a, b) { return '🏅 成就 (' + a + '/' + b + ')'; },
+          achUnlockPrefix: '🏅 成就解锁：',
+          achSecretName: '??? 隐藏传说',
+          achSecretDesc: '达成神秘终极条件后自动解锁',
+          achs: {
+            first_merge: ['贴贴初体验', '完成第一次仓鼠合体'],
+            combo_3: ['三连丝滑大师', '单次触发 3 连击及以上合成'],
+            high_3000: ['资深撸鼠员', '单局得分突破 3,000 分'],
+            high_10000: ['万分大户', '单局得分突破 10,000 分'],
+            rescue_pro: ['妙手回春', '使用“夹走”道具成功解救卡位'],
+            clutch_save: ['绝境逢生', '警戒线拉响后成功化险为夷'],
+            king_born: ['大仓鼠王诞生', '成功合成终极 11 级大仓鼠王'],
+            double_king: ['传说双王', '让两只大仓鼠王完成终极合体']
+          },
+          dexPrev: '‹ 上一只',
+          dexNext: '下一只 ›',
+          dexMeta: function (num, pts) { return 'No.' + num + ' · 合成 +' + pts + ' 分'; },
+          dexBios: [
+            '一切传奇的起点。虽然现在还只是颗圆滚滚的小瓜子，但只要两颗贴贴，就会原地长出软乎乎的小耳朵，开启它的仓鼠宇宙之旅。',
+            '刚出炉的一口小糯米团子，走起路来屁颠屁颠的，滚得最欢也最容易溜进缝隙里。别看它个头小，关键时刻可是触发连环合成的秘密武器。',
+            '整天眯着月牙眼笑嘻嘻的焦糖布丁小家伙，脾气软得像刚蒸好的蛋羹。就算被大团子压在角落里，也能安安静静地打个小盹。',
+            '自带雪白绒毛和头顶小灰印的高颜值担当，摸起来像刚晒过太阳的云朵。最喜欢在罐子里优雅地滚来滚去，顺便用粉嘟嘟的小腮红俘获人心。',
+            '带着温柔薰衣草灰紫毛色的小胖墩，颊囊里永远藏着半颗没舍得吃的瓜子。从它开始，罐子里的分量感就悄悄上线啦。',
+            '三分糖去冰、奶味十足的焦糖奶茶色小熊鼠，光看背影就像一杯行走的冬季热奶茶。圆滚滚的身材特别有安全感，是冲击高分的可靠主力。',
+            '顶着一头蓬松奶油金毛的阳光大宝宝，额头还有标志性的小呆毛纹路。胃口大、手感糯，一落进罐子里就能把周围的小团子全弹得一颤一颤。',
+            '头顶一片小绿叶的日系白麻薯大团子，Q 弹程度拉满，捏一下能回弹三秒钟。能合到这一步，说明你已经是货真价实的撸鼠高手了。',
+            '浑身粉嫩、头顶还顶着一颗鲜甜大草莓的限定甜品鼠！光是滚在罐子里就散发着香甜气息，距离终极大仓鼠王只剩最后两步之遥。',
+            '金灿灿、香喷喷的重量级大胖团子，往罐底一坐简直稳如泰山。只要把两只芒果糯米糍凑到一起贴贴，传说就会在你眼前诞生。',
+            '头戴镶红宝石黄金王冠的终极糯叽叽霸主！集万千宠爱与圆润于一身，是整个鼠窝最尊贵的存在——据说把两只大仓鼠王合体，还能触发隐藏的传说彩蛋。'
+          ]
         },
         en: {
           htmlLang: 'en',
@@ -605,7 +1377,65 @@
           endLowBadge: '🐹 Jar Overflowed',
           endLowTitle: 'Too Many Hamsters!',
           endLowDesc: function (name) { return 'Highest reached: ' + name + '. Tip: tuck big chonks in the corners!'; },
-          tiers: ['Seed', 'Mini Robo', 'Pudding', 'Pearl White', 'Sapphire', 'Milk Tea', 'Golden Bear', 'Mochi Chonk', 'Berry Mochi', 'Mango Mochi', 'Hamster King']
+          tiers: ['Seed', 'Mini Robo', 'Pudding', 'Pearl White', 'Sapphire', 'Milk Tea', 'Golden Bear', 'Mochi Chonk', 'Berry Mochi', 'Mango Mochi', 'Hamster King'],
+          lbTitle: '🏆 Hamster Leaderboard',
+          lbNick: 'Nickname',
+          lbDefaultNick: 'Hamster Keeper',
+          lbEmpty: 'No scores yet! Finish a run or import a friend code to compete 🐹',
+          lbCopy: '📋 Copy Score Card',
+          lbImportToggle: '➕ Import Friend',
+          lbImportPlaceholder: 'Paste code or "Name Score"',
+          lbImportBtn: 'Add',
+          lbFriendTag: 'Friend',
+          lbViewBtn: '🏆 Leaderboard',
+          lbCopiedToast: '📋 Score card copied! Share it with friends ✨',
+          lbNoScoreToast: 'Play a round first to share your score 🐹',
+          lbImportedToast: '🎉 Added to leaderboard!',
+          lbImportErrToast: 'Paste a score code or type "Name Score"',
+          kingRibbon: '🎉 Hamster King Born! 🎉',
+          kingSub: 'Ultimate squishy royalty achieved · Everyone bows ✨',
+          kingDoubleRibbon: '👑 LEGENDARY DOUBLE KING! 👑',
+          kingDoubleSub: 'Pure golden fluff glory · You are a true master ✨',
+          kingContinue: 'Keep Playing 🐹✨',
+          dexUnlocked: '✨ Unlocked',
+          dexLocked: '🔒 Locked',
+          pick: function (n) { return '🥢 Scoop (' + n + ')'; },
+          pickActive: '🥢 Tap a Hamster',
+          swap: function (n) { return '🔄 Reroll (' + n + ')'; },
+          toastPickMode: '🥢 Tap any hamster in the jar to scoop it out!',
+          toastPicked: function (name) { return '🥢 Scooped out ' + name + '!'; },
+          toastSwapped: function (name) { return '🔄 Swapped to ' + name + '!'; },
+          tabLb: '🏆 Ranking',
+          tabAch: function (a, b) { return '🏅 Badges (' + a + '/' + b + ')'; },
+          achUnlockPrefix: '🏅 Badge Unlocked: ',
+          achSecretName: '??? Secret Legend',
+          achSecretDesc: 'Hidden mythic milestone—keep merging to discover!',
+          achs: {
+            first_merge: ['First Squish', 'Complete your very first hamster merge'],
+            combo_3: ['Combo Master', 'Trigger a 3x or higher chain combo'],
+            high_3000: ['Pro Squisher', 'Reach 3,000 points in a single run'],
+            high_10000: ['10K Tycoon', 'Reach 10,000 points in a single run'],
+            rescue_pro: ['Clutch Scoop', 'Use the Scoop tool to rescue a tight spot'],
+            clutch_save: ['Back from the Brink', 'Recover safely after triggering the danger line'],
+            king_born: ['Royal Coronation', 'Merge the Ultimate Tier-11 Hamster King'],
+            double_king: ['Mythic Double King', 'Merge two Hamster Kings together']
+          },
+          dexPrev: '‹ Prev',
+          dexNext: 'Next ›',
+          dexMeta: function (num, pts) { return 'No.' + num + ' · Merge +' + pts + ' pts'; },
+          dexBios: [
+            'Where every fluffy legend begins. Just a tiny striped sunflower seed for now—bump two together and watch adorable little ears pop right out.',
+            'A bite-sized mochi ball with maximum zoomies. Small enough to slip into tight gaps and secretly kick off huge chain reactions.',
+            'Always smiling with happy crescent eyes and a sweet caramel-custard vibe. Even squished in a corner, this chill little buddy stays cozy.',
+            'Snowy white fluff with a chic silver forehead stripe. Soft as a sunlit cloud and always rolling around showing off rosy cheeks.',
+            'A plump lavender-gray cutie who definitely has half a seed stashed in each cheek pouch. This is where the real chonk begins.',
+            'Warm caramel milk-tea fur with 30% sugar energy. Round, comforting, and the trusty backbone of every high-score run.',
+            'A sunny golden fluffball with signature forehead markings and a huge appetite. Drops in with a satisfying bouncy wobble.',
+            'A springy white mochi chonk topped with a fresh green leaf. Squishy enough to bounce for days—reaching this tier means you are a pro.',
+            'Blushing pastel pink and crowned with a juicy strawberry. Sweeter than dessert and just two merges away from royalty.',
+            'A glorious golden mango mochi heavyweight that anchors the whole jar. Bring two of these chonks together and witness history.',
+            'The ultimate jewel-crowned monarch of roundness! Pure squishy perfection—legend says merging two Kings unlocks a mythical bonus.'
+          ]
         },
         ja: {
           htmlLang: 'ja',
@@ -639,7 +1469,65 @@
           endLowBadge: '🐹 いっぱいになったよ',
           endLowTitle: 'ハムスターがあふれた！',
           endLowDesc: function (name) { return '最高進化：【' + name + '】。大きい子を端に置くと合体しやすいよ。'; },
-          tiers: ['ひまわりの種', 'ミニロボ', 'プディング', 'パールホワイト', 'ブルーサファイア', 'ミルクティー', 'キンクマ', 'おもちハム', 'いちご大福', 'マンゴーもち', 'ハムスター王']
+          tiers: ['ひまわりの種', 'ミニロボ', 'プディング', 'パールホワイト', 'ブルーサファイア', 'ミルクティー', 'キンクマ', 'おもちハム', 'いちご大福', 'マンゴーもち', 'ハムスター王'],
+          lbTitle: '🏆 ハムスターランキング',
+          lbNick: 'ニックネーム',
+          lbDefaultNick: 'ハム飼い主',
+          lbEmpty: 'まだ記録がありません。プレイするか友達コードを追加しよう 🐹',
+          lbCopy: '📋 戦績をコピー',
+          lbImportToggle: '➕ 友達を追加',
+          lbImportPlaceholder: 'コード貼り付け または 名前 スコア',
+          lbImportBtn: '追加',
+          lbFriendTag: '友達',
+          lbViewBtn: '🏆 ランキングを見る',
+          lbCopiedToast: '📋 戦績をコピーしました！シェアしよう ✨',
+          lbNoScoreToast: 'まず1回プレイしてからシェアしてね 🐹',
+          lbImportedToast: '🎉 ランキングに追加しました！',
+          lbImportErrToast: 'コードか「名前 スコア」を入力してください',
+          kingRibbon: '🎉 ハムスター王誕生！🎉',
+          kingSub: '究極のもちもち達成・みんなで拍手 ✨',
+          kingDoubleRibbon: '👑 伝説のダブル王合体！👑',
+          kingDoubleSub: '黄金のもちもち伝説・真のマスター誕生 ✨',
+          kingContinue: '続けて遊ぶ 🐹✨',
+          dexUnlocked: '✨ 解放済み',
+          dexLocked: '🔒 未解放',
+          pick: function (n) { return '🥢 つまむ (' + n + ')'; },
+          pickActive: '🥢 消す子をタップ',
+          swap: function (n) { return '🔄 チェンジ (' + n + ')'; },
+          toastPickMode: '🥢 ビンの中から取り出したいハムをタップ！',
+          toastPicked: function (name) { return '🥢 【' + name + '】を救出しました！'; },
+          toastSwapped: function (name) { return '🔄 【' + name + '】に交代！'; },
+          tabLb: '🏆 ランキング',
+          tabAch: function (a, b) { return '🏅 実績 (' + a + '/' + b + ')'; },
+          achUnlockPrefix: '🏅 実績解除：',
+          achSecretName: '??? ひみつの伝説',
+          achSecretDesc: '特別な条件を達成すると解放されます',
+          achs: {
+            first_merge: ['はじめての合体', '最初のハムスター合体を達成'],
+            combo_3: ['コンボ名人', '3連続以上のコンボを達成'],
+            high_3000: ['もちもち上級者', '1ゲームで3,000点を突破'],
+            high_10000: ['1万点マスター', '1ゲームで10,000点を突破'],
+            rescue_pro: ['ピンチ救出', '「つまむ」アイテムで盤面を救う'],
+            clutch_save: ['九死に一生', '危険ライン警告から生還する'],
+            king_born: ['ハムスター王誕生', '最終形態ハムスター王を合体'],
+            double_king: ['伝説のダブル王', '2匹のハムスター王を合体させる']
+          },
+          dexPrev: '‹ 前の子',
+          dexNext: '次の子 ›',
+          dexMeta: function (num, pts) { return 'No.' + num + ' · 合体 +' + pts + '点'; },
+          dexBios: [
+            'すべての伝説の始まり。今は小さなひまわりの種だけど、2つ合わせるとふわふわのお耳が生えてきます。',
+            'ひとくちサイズのもちもちミニ団子。すき間にコロコロ転がり込んで、大連鎖のきっかけを作ってくれる頼もしい子。',
+            'いつもにっこり笑顔のプディングちゃん。ぷるぷる柔らかな性格で、隅っこに挟まってもマイペース。',
+            '真っ白な毛並みとおでこの銀色ラインがチャームポイント。雲みたいにふわふわで、ピンクのほっぺが自慢です。',
+            'やさしい紫グレーのころころ団子。ほっぺ袋にはいつでもおやつの種が隠されています。',
+            '甘くてあったかいミルクティー色の癒し系。丸々とした安心感で、ハイスコアへの頼れる相棒です。',
+            'ふっくらクリーム色の元気なキンクマ。おでこの模様がキュートで、着地するたび周りをぷるんと揺らします。',
+            '頭にちょこんと葉っぱをのせた白いおもちハム。もちもち度マックスで、ここまで来たら立派な名人！',
+            'いちごを頭に乗せた甘酸っぱいピンクの大福ちゃん。ハムスター王まであとほんの少し！',
+            '黄金色に輝くずっしりマンゴーもち。2匹くっつけば、いよいよ伝説の王様が誕生します。',
+            '宝石の王冠をかぶった究極のもちもち覇者！2匹の王を合体させると伝説のボーナスが起きるという噂も。'
+          ]
         },
         es: {
           htmlLang: 'es',
@@ -673,23 +1561,81 @@
           endLowBadge: '🐹 Frasco lleno',
           endLowTitle: '¡Se desbordaron los hámsters!',
           endLowDesc: function (name) { return 'Máximo alcanzado: ' + name + '. Consejo: deja los grandes en las esquinas.'; },
-          tiers: ['Semilla', 'Mini Robo', 'Pudín', 'Perla Blanca', 'Zafiro', 'Té con Leche', 'Dorado', 'Mochi Gordo', 'Mochi Fresa', 'Mochi Mango', 'Rey Hámster']
+          tiers: ['Semilla', 'Mini Robo', 'Pudín', 'Perla Blanca', 'Zafiro', 'Té con Leche', 'Dorado', 'Mochi Gordo', 'Mochi Fresa', 'Mochi Mango', 'Rey Hámster'],
+          lbTitle: '🏆 Ranking Hámster',
+          lbNick: 'Apodo',
+          lbDefaultNick: 'Cuidador',
+          lbEmpty: 'Sin récords aún. ¡Juega una partida o importa un código! 🐹',
+          lbCopy: '📋 Copiar puntaje',
+          lbImportToggle: '➕ Importar amigo',
+          lbImportPlaceholder: 'Pega código o "Nombre Puntos"',
+          lbImportBtn: 'Añadir',
+          lbFriendTag: 'Amigo',
+          lbViewBtn: '🏆 Ver Ranking',
+          lbCopiedToast: '📋 ¡Puntaje copiado para compartir! ✨',
+          lbNoScoreToast: 'Juega primero para compartir tu puntaje 🐹',
+          lbImportedToast: '🎉 ¡Añadido al ranking!',
+          lbImportErrToast: 'Pega un código o escribe "Nombre Puntos"',
+          kingRibbon: '🎉 ¡Nació el Rey Hámster! 🎉',
+          kingSub: '¡Ternura suprema alcanzada! Todos aplauden ✨',
+          kingDoubleRibbon: '👑 ¡DOBLE REY LEGENDARIO! 👑',
+          kingDoubleSub: '¡Gloria dorada! Eres un verdadero maestro ✨',
+          kingContinue: 'Seguir jugando 🐹✨',
+          dexUnlocked: '✨ Desbloqueado',
+          dexLocked: '🔒 Bloqueado',
+          pick: function (n) { return '🥢 Sacar (' + n + ')'; },
+          pickActive: '🥢 Toca un hámster',
+          swap: function (n) { return '🔄 Cambiar (' + n + ')'; },
+          toastPickMode: '🥢 ¡Toca un hámster del frasco para sacarlo!',
+          toastPicked: function (name) { return '🥢 ¡Sacaste a ' + name + '!'; },
+          toastSwapped: function (name) { return '🔄 ¡Cambiaste a ' + name + '!'; },
+          tabLb: '🏆 Ranking',
+          tabAch: function (a, b) { return '🏅 Logros (' + a + '/' + b + ')'; },
+          achUnlockPrefix: '🏅 Logro: ',
+          achSecretName: '??? Leyenda Oculta',
+          achSecretDesc: 'Descubre este logro secreto fusionando al máximo',
+          achs: {
+            first_merge: ['Primera Fusión', 'Completa tu primera fusión de hámsters'],
+            combo_3: ['Maestro Combo', 'Logra una cadena de combo x3 o más'],
+            high_3000: ['Experto Mochi', 'Supera los 3,000 puntos en una partida'],
+            high_10000: ['Leyenda 10K', 'Supera los 10,000 puntos en una partida'],
+            rescue_pro: ['Rescate Maestro', 'Usa la herramienta Sacar para salvar el frasco'],
+            clutch_save: ['Al Borde del Abismo', 'Recupérate tras activar la alerta de peligro'],
+            king_born: ['Coronación Real', 'Crea al Rey Hámster definitivo'],
+            double_king: ['Doble Rey Mítico', 'Fusiona dos Reyes Hámster juntos']
+          },
+          dexPrev: '‹ Anterior',
+          dexNext: 'Siguiente ›',
+          dexMeta: function (num, pts) { return 'No.' + num + ' · Fusión +' + pts + ' pts'; },
+          dexBios: [
+            'El origen de toda leyenda esponjosa. Solo una pequeña semilla que, al juntarse con otra, despierta al primer hámster.',
+            'Una bolita diminuta llena de energía. Se cuela por cualquier hueco y suele desatar combos inesperados.',
+            'Siempre con ojitos felices de media luna y vibra dulce de pudín. Incluso apretado en una esquina, nunca pierde la calma.',
+            'Pelaje blanco nieve con una rayita plateada en la frente. Suave como una nube y experto en rodar con estilo.',
+            'Un gordito color lavanda grisáceo que siempre guarda media semilla en sus mejillas.',
+            'Suave tono té con leche y energía acogedora. Redondito, adorable y clave para lograr puntuaciones altas.',
+            'Un hámster dorado y soleado con gran apetito. Cuando cae al frasco, hace rebotar a todos alrededor.',
+            'Mochi blanco con una hojita verde en la cabeza. Ultra esponjoso: llegar hasta aquí te convierte en experto.',
+            'Rosadito y coronado con una fresa fresca. Más dulce que un postre y a solo dos pasos de la realeza.',
+            'Un peso pesado color mango dorado. Si logras juntar dos de estos, presenciarás el nacimiento de una leyenda.',
+            '¡El monarca definitivo de la ternura con corona dorada! Dicen que fusionar dos Reyes desata un bono legendario.'
+          ]
         }
       };
 
       // 11 adorable tiers
       const TIERS = [
-        { r: 15,  score: 2,    body: '#7a7572', belly: '#dcd8d3', ear: '#5c5754', cheek: '#f7a6a6', type: 'seed' },
-        { r: 21,  score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
-        { r: 28,  score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
-        { r: 36,  score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
-        { r: 44,  score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
-        { r: 53,  score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
-        { r: 63,  score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
-        { r: 73,  score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
-        { r: 84,  score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
-        { r: 96,  score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
-        { r: 108, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
+        { r: 15, score: 2,    body: '#7a7572', belly: '#dcd8d3', ear: '#5c5754', cheek: '#f7a6a6', type: 'seed' },
+        { r: 20, score: 4,    body: '#f7ead9', belly: '#fffaf2', ear: '#f4b8b8', cheek: '#ff9fa3', type: 'robo' },
+        { r: 26, score: 8,    body: '#ffe18b', belly: '#fff6d6', ear: '#f3b76b', cheek: '#ff968a', type: 'pudding' },
+        { r: 33, score: 16,   body: '#f4f4f6', belly: '#ffffff', ear: '#e5b7bf', cheek: '#ffa2b1', type: 'silver' },
+        { r: 41, score: 32,   body: '#c8c3d8', belly: '#f2f0f8', ear: '#d9a7b8', cheek: '#ff94aa', type: 'sapphire' },
+        { r: 49, score: 64,   body: '#d9a777', belly: '#f8e6d0', ear: '#c08758', cheek: '#ff8a80', type: 'milktea' },
+        { r: 58, score: 128,  body: '#f4b05c', belly: '#fff0d4', ear: '#db8c3d', cheek: '#ff8278', type: 'golden' },
+        { r: 67, score: 256,  body: '#fff3e2', belly: '#ffffff', ear: '#f3b7b7', cheek: '#ff8d9b', type: 'mochi' },
+        { r: 76, score: 512,  body: '#ffd0da', belly: '#fff4f7', ear: '#f59eb2', cheek: '#ff6f8e', type: 'strawberry' },
+        { r: 86, score: 1024, body: '#ffc84d', belly: '#fff2be', ear: '#efa030', cheek: '#ff7d6b', type: 'mango' },
+        { r: 97, score: 2048, body: '#f7c97e', belly: '#fff8e6', ear: '#e39e4b', cheek: '#ff7480', type: 'king' }
       ];
 
       // DOM elements
@@ -712,6 +1658,14 @@
       const muteBtn = document.getElementById('muteBtn');
       const restartBtn = document.getElementById('restartBtn');
       const shakeBtn = document.getElementById('shakeBtn');
+      const pickBtn = document.getElementById('pickBtn');
+      const swapBtn = document.getElementById('swapBtn');
+      const achBannerEl = document.getElementById('achBanner');
+      const tabLbBtn = document.getElementById('tabLbBtn');
+      const tabAchBtn = document.getElementById('tabAchBtn');
+      const paneLb = document.getElementById('paneLb');
+      const paneAch = document.getElementById('paneAch');
+      const achListEl = document.getElementById('achList');
       const evoList = document.getElementById('evoList');
       const unlockCount = document.getElementById('unlockCount');
       const toastEl = document.getElementById('toast');
@@ -721,6 +1675,35 @@
       const finalScoreEl = document.getElementById('finalScore');
       const modalDesc = document.getElementById('modalDesc');
       const playAgainBtn = document.getElementById('playAgainBtn');
+      const lbBtn = document.getElementById('lbBtn');
+      const endLbBtn = document.getElementById('endLbBtn');
+      const lbOverlay = document.getElementById('lbOverlay');
+      const lbTitleEl = document.getElementById('lbTitle');
+      const lbCloseBtn = document.getElementById('lbCloseBtn');
+      const lbNickLabelEl = document.getElementById('lbNickLabel');
+      const playerNameInput = document.getElementById('playerNameInput');
+      const lbListEl = document.getElementById('lbList');
+      const lbImportBox = document.getElementById('lbImportBox');
+      const lbImportInput = document.getElementById('lbImportInput');
+      const lbImportConfirmBtn = document.getElementById('lbImportConfirmBtn');
+      const lbCopyBtn = document.getElementById('lbCopyBtn');
+      const lbImportToggleBtn = document.getElementById('lbImportToggleBtn');
+      const kingCelebOverlay = document.getElementById('kingCelebOverlay');
+      const kingPortraitCanvas = document.getElementById('kingPortraitCanvas');
+      const kingPortraitCtx = kingPortraitCanvas.getContext('2d');
+      const kingRibbonText = document.getElementById('kingRibbonText');
+      const kingSubText = document.getElementById('kingSubText');
+      const kingContinueBtn = document.getElementById('kingContinueBtn');
+      const dexOverlay = document.getElementById('dexOverlay');
+      const dexBadge = document.getElementById('dexBadge');
+      const dexCloseBtn = document.getElementById('dexCloseBtn');
+      const dexPortraitCanvas = document.getElementById('dexPortraitCanvas');
+      const dexPortraitCtx = dexPortraitCanvas.getContext('2d');
+      const dexNameEl = document.getElementById('dexName');
+      const dexMetaEl = document.getElementById('dexMeta');
+      const dexBioEl = document.getElementById('dexBio');
+      const dexPrevBtn = document.getElementById('dexPrevBtn');
+      const dexNextBtn = document.getElementById('dexNextBtn');
 
       // Storage helpers
       function readStorage(key) {
@@ -903,6 +1886,64 @@
         });
       }
 
+      function playKingFanfareSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        notes.forEach(function (freq, i) {
+          const t = now + i * 0.085;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = i === notes.length - 1 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(i === notes.length - 1 ? 0.18 : 0.13, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + (i === notes.length - 1 ? 0.55 : 0.24));
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + (i === notes.length - 1 ? 0.58 : 0.26));
+        });
+      }
+
+      function playAchievementSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [659.25, 880, 1174.66].forEach(function (f, i) {
+          const t = now + i * 0.065;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.12, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 0.25);
+        });
+      }
+
+      function playPowerupSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      }
+
       // Game State
       let bodies = [];
       let mergingAnims = [];
@@ -1063,7 +2104,31 @@
       let canDrop = true;
       let gameOver = false;
       let shakesLeft = 3;
+      let picksLeft = 1;
+      let swapsLeft = 2;
+      let pickMode = false;
+      let hadDangerWarning = false;
+      const ACH_DEFS = [
+        { id: 'first_merge', icon: '🐹', secret: false },
+        { id: 'combo_3',     icon: '⚡', secret: false },
+        { id: 'high_3000',   icon: '✨', secret: false },
+        { id: 'high_10000',  icon: '💎', secret: false },
+        { id: 'rescue_pro',  icon: '🥢', secret: false },
+        { id: 'clutch_save', icon: '🫧', secret: false },
+        { id: 'king_born',   icon: '👑', secret: false },
+        { id: 'double_king', icon: '🌟', secret: true }
+      ];
+      let unlockedAchs = new Set();
+      let achQueue = [];
+      let achShowing = false;
+      let activeModalTab = 'lb';
       let jarShakeTimer = 0;
+      let shakeDir = 1;
+      let kingCelebratedThisRun = false;
+      let lbOpen = false;
+      let kingOverlayOpen = false;
+      let dexOverlayOpen = false;
+      let currentDexTier = 0;
       let unlockedTiers = new Set([0]);
       let highestTier = 0;
       let comboCount = 0;
@@ -1098,6 +2163,19 @@
         hintTextEl.textContent = lang.hint;
         evoTitleEl.textContent = lang.evoTitle;
         playAgainBtn.textContent = lang.playAgain;
+        endLbBtn.textContent = lang.lbViewBtn;
+        lbTitleEl.textContent = lang.lbTitle;
+        lbNickLabelEl.textContent = lang.lbNick;
+        lbCopyBtn.textContent = lang.lbCopy;
+        lbImportToggleBtn.textContent = lang.lbImportToggle;
+        lbImportInput.placeholder = lang.lbImportPlaceholder;
+        lbImportConfirmBtn.textContent = lang.lbImportBtn;
+        kingContinueBtn.textContent = lang.kingContinue;
+        if (!playerNameInput.value.trim()) {
+          playerNameInput.placeholder = lang.lbDefaultNick;
+        }
+        if (lbOpen) { renderLeaderboard(); renderAchievements(); }
+        if (dexOverlayOpen) renderDexEntry(currentDexTier);
         nextName.textContent = tierName(nextTier);
         updateHUD();
         updateEvoStrip(null);
@@ -1377,6 +2455,9 @@
 
           item.appendChild(c);
           item.appendChild(num);
+          item.addEventListener('click', function () {
+            openDexEntry(idx);
+          });
           evoList.appendChild(item);
         });
         updateEvoStrip(null);
@@ -1413,6 +2494,13 @@
         bestVal.textContent = String(bestScore);
         shakeBtn.textContent = lang.shake(shakesLeft);
         shakeBtn.disabled = gameOver || shakesLeft <= 0 || bodies.length === 0;
+        pickBtn.textContent = pickMode ? lang.pickActive : lang.pick(picksLeft);
+        pickBtn.classList.toggle('active', pickMode);
+        pickBtn.disabled = gameOver || (!pickMode && (picksLeft <= 0 || bodies.length === 0));
+        swapBtn.textContent = lang.swap(swapsLeft);
+        swapBtn.disabled = gameOver || swapsLeft <= 0 || !canDrop;
+        tabLbBtn.textContent = lang.tabLb;
+        tabAchBtn.textContent = lang.tabAch(unlockedAchs.size, ACH_DEFS.length);
       }
 
       function spawnParticles(x, y, color, count, isKing) {
@@ -1491,23 +2579,26 @@
         if (gameOver || shakesLeft <= 0 || bodies.length === 0) return;
         ensureAudio();
         shakesLeft--;
-        jarShakeTimer = 0.36;
+        jarShakeTimer = 0.48;
+        shakeDir = -shakeDir;
         playShakeSound();
         for (let i = 0; i < bodies.length; i++) {
           const b = bodies[i];
-          const dvx = (Math.random() - 0.5) * 340;
-          const dvy = -(220 + Math.random() * 180);
+          const sizeRatio = b.tier / (TIERS.length - 1);
+          // Strong coordinated lift + directional jolt so heavy big hamsters actually un-wedge!
+          const lift = 460 + sizeRatio * 200 + Math.random() * 140;
+          const dvx = shakeDir * (250 + Math.random() * 170) + (Math.random() - 0.5) * 140;
           if (b.mb && typeof Matter !== 'undefined') {
             Matter.Body.setVelocity(b.mb, {
-              x: b.mb.velocity.x + dvx / 60,
-              y: b.mb.velocity.y + dvy / 60
+              x: b.mb.velocity.x * 0.4 + dvx / 60,
+              y: Math.min(b.mb.velocity.y - lift / 60, -lift / 60)
             });
-            Matter.Body.setAngularVelocity(b.mb, (Math.random() - 0.5) * 0.14);
+            Matter.Body.setAngularVelocity(b.mb, shakeDir * (0.14 + Math.random() * 0.12));
           } else {
             b.vx += dvx;
-            b.vy += dvy;
+            b.vy = -lift;
           }
-          b.sqVel += (Math.random() > 0.5 ? 1 : -1) * 3.2;
+          b.sqVel += (Math.random() > 0.5 ? 1 : -1) * 3.8;
         }
         showToast(L().toastShake);
         updateHUD();
@@ -1532,10 +2623,11 @@
         if (tier === TIERS.length - 1) {
           const bonus = 4096;
           score += bonus;
-          spawnParticles(mx, my, '#ffd747', 34, true);
+          spawnParticles(mx, my, '#ffd747', 42, true);
           spawnFloatText(mx, my - 12, lang.doubleKingFloat(bonus), '#e66b38', 21);
           showToast(lang.toastDoubleKing);
           playMergeSound(TIERS.length - 1, comboCount + 2);
+          showKingCelebration(true);
         } else {
           const newTier = tier + 1;
           const nt = TIERS[newTier];
@@ -1586,12 +2678,22 @@
               showToast(lang.toastUnlock(tierName(newTier)));
             }
           }
+          if (newTier === TIERS.length - 1 && !kingCelebratedThisRun) {
+            kingCelebratedThisRun = true;
+            showKingCelebration(false);
+          }
 
           spawnParticles(clampedX, clampedY, nt.body, newTier >= 8 ? 22 : 12, newTier === TIERS.length - 1);
           const label = comboCount > 1 ? ('+' + gained + lang.comboTag(comboCount)) : ('+' + gained);
           spawnFloatText(clampedX, clampedY - nt.r * 0.4, label, newTier >= 8 ? '#d94d5a' : '#e66b38', newTier >= 8 ? 20 : 16);
           playMergeSound(newTier, comboCount);
         }
+        unlockAchievement('first_merge');
+        if (comboCount >= 3) unlockAchievement('combo_3');
+        if (score >= 3000) unlockAchievement('high_3000');
+        if (score >= 10000) unlockAchievement('high_10000');
+        if (tier === TIERS.length - 1) unlockAchievement('double_king');
+        else if (tier + 1 === TIERS.length - 1) unlockAchievement('king_born');
         updateHUD();
       }
 
@@ -1604,8 +2706,8 @@
             Matter.Engine.update(mEngine, FIXED_MS);
             physicsAccum -= FIXED_MS;
 
-            // Only apply gentle speed/spin safety caps when exceeded (never spam setVelocity on resting bodies!)
-            for (let i = 0; i < bodies.length; i++) {
+            // Only apply gentle speed/spin safety caps when NOT actively shaking the jar
+            if (jarShakeTimer <= 0) for (let i = 0; i < bodies.length; i++) {
               const b = bodies[i];
               if (!b.mb) continue;
               const sizeRatio = b.tier / (TIERS.length - 1);
@@ -1713,11 +2815,16 @@
 
         if (anyOverDanger) {
           dangerTimer += dt;
+          if (dangerTimer >= 0.7) hadDangerWarning = true;
           if (dangerTimer >= 2.4) {
             triggerGameOver();
           }
         } else {
           dangerTimer = Math.max(0, dangerTimer - dt * 2.5);
+          if (hadDangerWarning && dangerTimer === 0 && !gameOver) {
+            hadDangerWarning = false;
+            unlockAchievement('clutch_save');
+          }
         }
       }
 
@@ -1740,10 +2847,424 @@
         }
       }
 
+      function getPlayerNick() {
+        const saved = (readStorage('merge_big_hamster_nick') || '').trim();
+        return saved || L().lbDefaultNick;
+      }
+
+      function loadLeaderboard() {
+        try {
+          const raw = readStorage('merge_big_hamster_lb_v1');
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLeaderboard(list) {
+        list.sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+        writeStorage('merge_big_hamster_lb_v1', JSON.stringify(list.slice(0, 15)));
+      }
+
+      function recordRunToLeaderboard(runScore, runTier) {
+        if (!runScore || runScore <= 0) return;
+        const list = loadLeaderboard();
+        const d = new Date();
+        const dateStr = (d.getMonth() + 1) + '/' + d.getDate();
+        list.push({
+          name: getPlayerNick(),
+          score: runScore,
+          tier: runTier,
+          date: dateStr,
+          friend: false
+        });
+        saveLeaderboard(list);
+      }
+
+      function renderLeaderboard() {
+        const lang = L();
+        const list = loadLeaderboard();
+        lbListEl.innerHTML = '';
+        if (list.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'lb-empty';
+          empty.textContent = lang.lbEmpty;
+          lbListEl.appendChild(empty);
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉'];
+        list.slice(0, 10).forEach(function (entry, idx) {
+          const row = document.createElement('div');
+          row.className = 'lb-row' + (idx === 0 ? ' top1' : '');
+
+          const left = document.createElement('div');
+          left.className = 'lb-row-left';
+
+          const rank = document.createElement('span');
+          rank.className = 'lb-rank';
+          rank.textContent = idx < 3 ? medals[idx] : String(idx + 1);
+
+          const meta = document.createElement('div');
+          meta.className = 'lb-meta';
+
+          const nameLine = document.createElement('div');
+          nameLine.className = 'lb-name';
+          nameLine.textContent = entry.name || lang.lbDefaultNick;
+          if (entry.friend) {
+            const tag = document.createElement('span');
+            tag.className = 'lb-tag';
+            tag.textContent = lang.lbFriendTag;
+            nameLine.appendChild(tag);
+          }
+
+          const sub = document.createElement('div');
+          sub.className = 'lb-sub';
+          const tIdx = Math.max(0, Math.min(TIERS.length - 1, entry.tier || 0));
+          sub.textContent = tierName(tIdx) + ' (' + (tIdx + 1) + '/' + TIERS.length + ')' + (entry.date ? ' · ' + entry.date : '');
+
+          meta.appendChild(nameLine);
+          meta.appendChild(sub);
+          left.appendChild(rank);
+          left.appendChild(meta);
+
+          const sc = document.createElement('span');
+          sc.className = 'lb-score';
+          sc.textContent = String(entry.score || 0);
+
+          row.appendChild(left);
+          row.appendChild(sc);
+          lbListEl.appendChild(row);
+        });
+      }
+
+      function loadAchievements() {
+        try {
+          const raw = readStorage('merge_big_hamster_ach_v1');
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) unlockedAchs = new Set(arr);
+        } catch (e) {}
+      }
+
+      function saveAchievements() {
+        writeStorage('merge_big_hamster_ach_v1', JSON.stringify(Array.from(unlockedAchs)));
+      }
+
+      function flushAchQueue() {
+        if (achShowing || achQueue.length === 0) return;
+        const id = achQueue.shift();
+        const def = ACH_DEFS.find(function (a) { return a.id === id; });
+        if (!def) { flushAchQueue(); return; }
+        const lang = L();
+        const pair = (lang.achs && lang.achs[id]) || I18N.en.achs[id];
+        achShowing = true;
+        achBannerEl.textContent = lang.achUnlockPrefix + def.icon + ' ' + pair[0];
+        achBannerEl.classList.add('show');
+        playAchievementSound();
+        setTimeout(function () {
+          achBannerEl.classList.remove('show');
+          setTimeout(function () {
+            achShowing = false;
+            flushAchQueue();
+          }, 320);
+        }, 2300);
+      }
+
+      function unlockAchievement(id) {
+        if (unlockedAchs.has(id)) return;
+        unlockedAchs.add(id);
+        saveAchievements();
+        achQueue.push(id);
+        flushAchQueue();
+        updateHUD();
+        if (lbOpen) renderAchievements();
+      }
+
+      function renderAchievements() {
+        const lang = L();
+        achListEl.innerHTML = '';
+        ACH_DEFS.forEach(function (def) {
+          const isUnlocked = unlockedAchs.has(def.id);
+          const pair = (lang.achs && lang.achs[def.id]) || I18N.en.achs[def.id];
+          const item = document.createElement('div');
+          item.className = 'ach-item' + (isUnlocked ? ' unlocked' : '');
+
+          const ic = document.createElement('div');
+          ic.className = 'ach-icon';
+          ic.textContent = (def.secret && !isUnlocked) ? '❓' : def.icon;
+
+          const info = document.createElement('div');
+          info.className = 'ach-info';
+
+          const nm = document.createElement('div');
+          nm.className = 'ach-name';
+          nm.textContent = (def.secret && !isUnlocked) ? lang.achSecretName : pair[0];
+
+          const ds = document.createElement('div');
+          ds.className = 'ach-desc';
+          ds.textContent = (def.secret && !isUnlocked) ? lang.achSecretDesc : pair[1];
+
+          info.appendChild(nm);
+          info.appendChild(ds);
+          item.appendChild(ic);
+          item.appendChild(info);
+          achListEl.appendChild(item);
+        });
+      }
+
+      function setModalTab(tab) {
+        activeModalTab = tab;
+        tabLbBtn.classList.toggle('active', tab === 'lb');
+        tabAchBtn.classList.toggle('active', tab === 'ach');
+        paneLb.classList.toggle('active', tab === 'lb');
+        paneAch.classList.toggle('active', tab === 'ach');
+        if (tab === 'ach') renderAchievements();
+        else renderLeaderboard();
+      }
+
+      function togglePickMode() {
+        if (gameOver) return;
+        if (pickMode) {
+          pickMode = false;
+          updateHUD();
+          return;
+        }
+        if (picksLeft <= 0 || bodies.length === 0) return;
+        ensureAudio();
+        pickMode = true;
+        showToast(L().toastPickMode);
+        updateHUD();
+      }
+
+      function handlePickTap(worldX, worldY) {
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < bodies.length; i++) {
+          const b = bodies[i];
+          if (b.merging) continue;
+          const d = Math.hypot(b.x - worldX, b.y - worldY);
+          if (d <= b.r + 14 && d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        if (bestIdx === -1) return false;
+        const target = bodies[bestIdx];
+        const t = TIERS[target.tier];
+        removeHamsterBody(target);
+        bodies.splice(bestIdx, 1);
+        picksLeft = Math.max(0, picksLeft - 1);
+        pickMode = false;
+        spawnParticles(target.x, target.y, t.body, 18, false);
+        playPowerupSound();
+        showToast(L().toastPicked(tierName(target.tier)));
+        unlockAchievement('rescue_pro');
+        updateHUD();
+        return true;
+      }
+
+      function triggerSwapHamster() {
+        if (gameOver || swapsLeft <= 0 || !canDrop) return;
+        ensureAudio();
+        swapsLeft--;
+        const maxSpawn = Math.min(4, Math.max(2, highestTier));
+        let candidate = pickSpawnTier();
+        let guard = 0;
+        while (candidate === currentTier && guard < 12) {
+          candidate = Math.floor(Math.random() * (maxSpawn + 1));
+          guard++;
+        }
+        currentTier = candidate;
+        aimX = clampAimX(aimX);
+        playPowerupSound();
+        showToast(L().toastSwapped(tierName(currentTier)));
+        updateHUD();
+      }
+
+      function openLeaderboard() {
+        lbOpen = true;
+        playerNameInput.value = readStorage('merge_big_hamster_nick') || '';
+        playerNameInput.placeholder = L().lbDefaultNick;
+        renderLeaderboard();
+        renderAchievements();
+        setModalTab(activeModalTab);
+        lbOverlay.classList.add('visible');
+        lbOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLeaderboard() {
+        lbOpen = false;
+        lbImportBox.classList.remove('open');
+        lbOverlay.classList.remove('visible');
+        lbOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function drawKingCelebrationPortrait() {
+        const c = kingPortraitCtx;
+        const w = kingPortraitCanvas.width;
+        const h = kingPortraitCanvas.height;
+        c.clearRect(0, 0, w, h);
+
+        // Soft glowing cream medallion behind the King
+        c.save();
+        c.translate(w / 2, h / 2 + 6);
+        const bgGrad = c.createRadialGradient(0, -10, 12, 0, 0, 118);
+        bgGrad.addColorStop(0, '#fffef7');
+        bgGrad.addColorStop(0.75, '#fff3cf');
+        bgGrad.addColorStop(1, 'rgba(255, 224, 145, 0)');
+        c.fillStyle = bgGrad;
+        c.beginPath();
+        c.arc(0, 0, 118, 0, Math.PI * 2);
+        c.fill();
+
+        // Cute floral & star wreath ring around the Hamster King
+        const wreathR = 104;
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI * 2 * i) / 12 - Math.PI / 2;
+          const px = Math.cos(ang) * wreathR;
+          const py = Math.sin(ang) * wreathR;
+          c.save();
+          c.translate(px, py);
+          if (i % 3 === 0) {
+            // Pastel blossom
+            c.fillStyle = i % 6 === 0 ? '#ff9eb5' : '#ffd166';
+            for (let p = 0; p < 5; p++) {
+              const pa = (Math.PI * 2 * p) / 5;
+              c.beginPath();
+              c.arc(Math.cos(pa) * 6, Math.sin(pa) * 6, 5.2, 0, Math.PI * 2);
+              c.fill();
+            }
+            c.fillStyle = '#fff9d6';
+            c.beginPath();
+            c.arc(0, 0, 4, 0, Math.PI * 2);
+            c.fill();
+          } else if (i % 3 === 1) {
+            // Golden 4-point sparkle star
+            c.fillStyle = '#ffbe3d';
+            c.beginPath();
+            c.moveTo(0, -9);
+            c.quadraticCurveTo(2, -2, 9, 0);
+            c.quadraticCurveTo(2, 2, 0, 9);
+            c.quadraticCurveTo(-2, 2, -9, 0);
+            c.quadraticCurveTo(-2, -2, 0, -9);
+            c.fill();
+          } else {
+            // Tiny pink heart
+            c.fillStyle = '#ff7b9c';
+            c.beginPath();
+            c.moveTo(0, 6);
+            c.bezierCurveTo(-9, -1, -8, -9, 0, -4);
+            c.bezierCurveTo(8, -9, 9, -1, 0, 6);
+            c.fill();
+          }
+          c.restore();
+        }
+
+        // Smiling joyful Hamster King portrait
+        drawHamster(c, TIERS.length - 1, 74, { excited: true });
+        c.restore();
+      }
+
+      function spawnKingConfettiBurst() {
+        const colors = ['#ffd747', '#ff85a2', '#7be382', '#70cfff', '#ffb36b', '#d7a8ff'];
+        for (let i = 0; i < 64; i++) {
+          const ang = -Math.PI * 0.5 + (Math.random() - 0.5) * 2.4;
+          const spd = 110 + Math.random() * 240;
+          particles.push({
+            x: WORLD_W * (0.2 + Math.random() * 0.6),
+            y: WORLD_H * (0.28 + Math.random() * 0.25),
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 90,
+            r: 4 + Math.random() * 4.5,
+            color: colors[i % colors.length],
+            life: 1.1 + Math.random() * 0.8,
+            maxLife: 1.9
+          });
+        }
+      }
+
+      function showKingCelebration(isDouble) {
+        const lang = L();
+        kingOverlayOpen = true;
+        drawKingCelebrationPortrait();
+        kingRibbonText.textContent = isDouble ? lang.kingDoubleRibbon : lang.kingRibbon;
+        kingSubText.textContent = isDouble ? lang.kingDoubleSub : lang.kingSub;
+        kingContinueBtn.textContent = lang.kingContinue;
+        spawnKingConfettiBurst();
+        playKingFanfareSound();
+        kingCelebOverlay.classList.add('visible');
+        kingCelebOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeKingCelebration() {
+        kingOverlayOpen = false;
+        kingCelebOverlay.classList.remove('visible');
+        kingCelebOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderDexEntry(tierIdx) {
+        const lang = L();
+        const idx = (tierIdx + TIERS.length) % TIERS.length;
+        currentDexTier = idx;
+        const t = TIERS[idx];
+        const isUnlocked = unlockedTiers.has(idx);
+        const numStr = (idx + 1) < 10 ? ('0' + (idx + 1)) : String(idx + 1);
+
+        dexBadge.textContent = isUnlocked ? lang.dexUnlocked : lang.dexLocked;
+        dexBadge.className = 'dex-status-badge' + (isUnlocked ? '' : ' locked');
+        dexNameEl.textContent = tierName(idx);
+        dexMetaEl.textContent = lang.dexMeta(numStr, t.score);
+        dexBioEl.textContent = (lang.dexBios && lang.dexBios[idx]) || I18N.en.dexBios[idx];
+        dexPrevBtn.textContent = lang.dexPrev;
+        dexNextBtn.textContent = lang.dexNext;
+
+        dexPortraitCtx.clearRect(0, 0, dexPortraitCanvas.width, dexPortraitCanvas.height);
+        dexPortraitCtx.save();
+        dexPortraitCtx.translate(dexPortraitCanvas.width / 2, dexPortraitCanvas.height / 2 + 8);
+        drawHamster(dexPortraitCtx, idx, 62, { excited: isUnlocked });
+        dexPortraitCtx.restore();
+      }
+
+      function openDexEntry(tierIdx) {
+        dexOverlayOpen = true;
+        renderDexEntry(tierIdx);
+        dexOverlay.classList.add('visible');
+        dexOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDexEntry() {
+        dexOverlayOpen = false;
+        dexOverlay.classList.remove('visible');
+        dexOverlay.setAttribute('aria-hidden', 'true');
+      }
+
       function triggerGameOver() {
         if (gameOver) return;
         gameOver = true;
         playGameOverSound();
+        recordRunToLeaderboard(score, highestTier);
         updateHUD();
         populateGameOverModal();
         gameOverOverlay.classList.add('visible');
@@ -1802,7 +3323,7 @@
           ctx.fillText(L().dangerWarn(rem), WORLD_W - 14, DANGER_Y - 6);
         }
 
-        if (!gameOver && canDrop) {
+        if (!gameOver && canDrop && !pickMode) {
           const clampedX = clampAimX(aimX);
           const t = TIERS[currentTier];
 
@@ -1911,6 +3432,21 @@
           ctx.restore();
         }
 
+        if (pickMode && !gameOver) {
+          const pulse = 0.5 + 0.5 * Math.sin(nowMs * 0.01);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(240, 98, 134, ' + (0.45 + pulse * 0.4).toFixed(2) + ')';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([5, 4]);
+          for (let i = 0; i < bodies.length; i++) {
+            const b = bodies[i];
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r + 3.5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         ctx.restore();
       }
 
@@ -1986,6 +3522,10 @@
         canDrop = true;
         gameOver = false;
         shakesLeft = 3;
+        picksLeft = 1;
+        swapsLeft = 2;
+        pickMode = false;
+        hadDangerWarning = false;
         jarShakeTimer = 0;
         unlockedTiers = new Set([0]);
         highestTier = 0;
@@ -1993,6 +3533,10 @@
         comboTimer = 0;
         dangerTimer = 0;
 
+        kingCelebratedThisRun = false;
+        closeKingCelebration();
+        closeLeaderboard();
+        closeDexEntry();
         gameOverOverlay.classList.remove('visible');
         gameOverOverlay.setAttribute('aria-hidden', 'true');
         renderNextPreview();
@@ -2008,8 +3552,17 @@
       }
 
       canvas.addEventListener('pointerdown', function (e) {
-        if (gameOver) return;
+        if (gameOver || lbOpen || kingOverlayOpen || dexOverlayOpen) return;
         ensureAudio();
+        if (pickMode) {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width && rect.height) {
+            const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+            const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+            handlePickTap(wx, wy);
+          }
+          return;
+        }
         isPointerDown = true;
         aimX = clientXToWorldX(e.clientX);
         if (canvas.setPointerCapture) {
@@ -2086,11 +3639,137 @@
         triggerJarShake();
       });
 
+      pickBtn.addEventListener('click', function () {
+        togglePickMode();
+      });
+
+      swapBtn.addEventListener('click', function () {
+        triggerSwapHamster();
+      });
+
+      tabLbBtn.addEventListener('click', function () {
+        setModalTab('lb');
+      });
+
+      tabAchBtn.addEventListener('click', function () {
+        setModalTab('ach');
+      });
+
+      lbBtn.addEventListener('click', function () {
+        openLeaderboard();
+      });
+
+      endLbBtn.addEventListener('click', function () {
+        openLeaderboard();
+      });
+
+      lbCloseBtn.addEventListener('click', function () {
+        closeLeaderboard();
+      });
+
+      lbOverlay.addEventListener('click', function (e) {
+        if (e.target === lbOverlay) closeLeaderboard();
+      });
+
+      playerNameInput.addEventListener('input', function () {
+        writeStorage('merge_big_hamster_nick', playerNameInput.value.trim().slice(0, 16));
+      });
+
+      lbCopyBtn.addEventListener('click', function () {
+        const lang = L();
+        const list = loadLeaderboard();
+        const topScore = Math.max(score, bestScore, list.length ? (list[0].score || 0) : 0);
+        if (!topScore || topScore <= 0) {
+          showToast(lang.lbNoScoreToast);
+          return;
+        }
+        const nick = getPlayerNick().replace(/[|\[\]]/g, '');
+        const topTier = Math.max(highestTier, list.length ? (list[0].tier || 0) : 0);
+        const code = '[MBH:' + nick + '|' + topScore + '|' + topTier + ']';
+        const shareText = '🐹 ' + lang.pageTitle + '｜' + nick + '｜' + topScore + lang.ptsSuffix + '｜' + tierName(topTier) + ' (' + (topTier + 1) + '/' + TIERS.length + ') ' + code;
+        copyTextSafe(shareText).then(function () {
+          showToast(lang.lbCopiedToast);
+        });
+      });
+
+      lbImportToggleBtn.addEventListener('click', function () {
+        lbImportBox.classList.toggle('open');
+        if (lbImportBox.classList.contains('open')) lbImportInput.focus();
+      });
+
+      lbImportConfirmBtn.addEventListener('click', function () {
+        const lang = L();
+        const raw = (lbImportInput.value || '').trim();
+        if (!raw) {
+          showToast(lang.lbImportErrToast);
+          return;
+        }
+        let fName = '';
+        let fScore = 0;
+        let fTier = 0;
+        const mCode = raw.match(/\[MBH:([^|\]]+)\|(\d+)(?:\|(\d+))?\]/);
+        if (mCode) {
+          fName = mCode[1].trim().slice(0, 16);
+          fScore = parseInt(mCode[2], 10) || 0;
+          fTier = mCode[3] !== undefined ? parseInt(mCode[3], 10) : Math.min(10, Math.floor(Math.log2(Math.max(2, fScore)) - 1));
+        } else {
+          const mPlain = raw.match(/^(.+?)[\s,:：]+(\d+)$/);
+          if (mPlain) {
+            fName = mPlain[1].trim().slice(0, 16);
+            fScore = parseInt(mPlain[2], 10) || 0;
+            fTier = Math.min(10, Math.max(0, fScore >= 14000 ? 9 : fScore >= 5000 ? 8 : fScore >= 1500 ? 7 : 5));
+          }
+        }
+        if (!fName || fScore <= 0) {
+          showToast(lang.lbImportErrToast);
+          return;
+        }
+        const list = loadLeaderboard();
+        const d = new Date();
+        list.push({
+          name: fName,
+          score: fScore,
+          tier: Math.max(0, Math.min(TIERS.length - 1, fTier)),
+          date: (d.getMonth() + 1) + '/' + d.getDate(),
+          friend: true
+        });
+        saveLeaderboard(list);
+        lbImportInput.value = '';
+        lbImportBox.classList.remove('open');
+        renderLeaderboard();
+        showToast(lang.lbImportedToast);
+      });
+
+      kingContinueBtn.addEventListener('click', function () {
+        closeKingCelebration();
+      });
+
+      kingCelebOverlay.addEventListener('click', function (e) {
+        if (e.target === kingCelebOverlay) closeKingCelebration();
+      });
+
+      dexCloseBtn.addEventListener('click', function () {
+        closeDexEntry();
+      });
+
+      dexOverlay.addEventListener('click', function (e) {
+        if (e.target === dexOverlay) closeDexEntry();
+      });
+
+      dexPrevBtn.addEventListener('click', function () {
+        renderDexEntry(currentDexTier - 1);
+      });
+
+      dexNextBtn.addEventListener('click', function () {
+        renderDexEntry(currentDexTier + 1);
+      });
+
       window.addEventListener('resize', function () {
         render(performance.now());
       });
 
       window.addEventListener('load', function () {
+        loadAchievements();
         buildEvoStrip();
         resetGame();
         applyLanguage();
