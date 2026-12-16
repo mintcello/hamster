@@ -1597,18 +1597,96 @@
       50% { transform: scale(1.06); }
     }
 
-    /* Guide Modal */
+    /* Guide Modal (Paginated) */
     .guide-modal {
-      width: 92%;
-      max-width: 380px;
-      max-height: 80vh;
-      overflow-y: auto;
+      width: 94%;
+      max-width: 360px;
+      max-height: 92%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       background: #fffaf0;
       border: 3px solid var(--card-border);
       border-radius: 22px;
-      padding: 15px 15px 16px;
+      padding: 14px 15px 14px;
       box-shadow: 0 18px 36px rgba(40, 24, 12, 0.28);
       color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .guide-body-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .guide-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -2px 0 0;
+    }
+
+    .guide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--card-border);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .guide-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    .guide-nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .guide-page-ind {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      min-width: 38px;
+    }
+
+    .guide-nav-btn {
+      border: 2px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .guide-nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .guide-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .guide-nav-btn.primary {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
     }
 
     :root[data-theme="christmas"] .guide-modal {
@@ -2103,7 +2181,7 @@
             <button id="skinCloseBtn" class="lb-close" type="button" aria-label="Close">✕</button>
           </div>
           <div class="points-bar">
-            <span class="points-main">⭐ <span id="pointsLabel">我的积分</span>：<span id="pointsVal" class="points-num">0</span></span>
+            <span class="points-main">⭐ <span id="pointsLabel">我的积分</span><span id="pointsColon">：</span><span id="pointsVal" class="points-num">0</span></span>
             <span id="pointsRateHint" class="points-sub">1000分 = 1积分 · 0/1000</span>
           </div>
           <div id="xmasGiftBanner" class="gift-banner">
@@ -2182,12 +2260,18 @@
       </div>
 
       <div id="guideOverlay" class="overlay" aria-hidden="true">
-        <div class="guide-modal">
+        <div class="guide-modal" id="guideModalCard">
           <div class="lb-head">
             <h2 id="guideModalTitle" class="lb-title">📖 游玩手册</h2>
             <button id="guideCloseBtn" class="lb-close" type="button" aria-label="Close">✕</button>
           </div>
-          <div id="guideBody"></div>
+          <div id="guideDots" class="guide-dots" role="tablist"></div>
+          <div id="guideBody" class="guide-body-wrap"></div>
+          <div class="guide-nav-row">
+            <button id="guidePrevBtn" class="guide-nav-btn" type="button">‹ 上一页</button>
+            <span id="guidePageInd" class="guide-page-ind">1 / 4</span>
+            <button id="guideNextBtn" class="guide-nav-btn primary" type="button">下一页 ›</button>
+          </div>
         </div>
       </div>
 
@@ -2248,6 +2332,15 @@
         zh: {
           htmlLang: 'zh-CN',
           pageTitle: '合成大仓鼠 🐹',
+          tipLb: '荣耀殿堂 / 排行榜',
+          tipSkin: '鼠窝装扮',
+          tipGuide: '游玩手册',
+          tipLang: '切换语言',
+          tipSound: '声音设置',
+          tipRestart: '重新开始',
+          ariaClose: '关闭',
+          pointsColon: '：',
+          shareSep: '｜',
           langLabel: '🌐 中文',
           title: '🐹 合成大仓鼠',
           subtitle: '从瓜子仁一路合成糯叽叽大仓鼠王',
@@ -2276,6 +2369,9 @@
           xmasNeedPoints: function (need, giftPending) { return giftPending ? '🎁 先点上方领取 88 积分心意礼，再攒 ' + need + ' 积分就能解锁啦！' : '⭐ 还差 ' + need + ' 积分（约 ' + (need * 500) + ' 分）就能解锁啦！'; },
           pointsEarnedToast: function (gained, total, ready) { return ready ? '✨ 积分达到 ' + total + '！快去 🎨 解锁新皮肤吧！' : '⭐ 得分兑换 +' + gained + ' 积分（当前 ' + total + ' 积分）'; },
           guideTitle: '📖 游玩手册',
+          guidePrev: '‹ 上一页',
+          guideNext: '下一页 ›',
+          guideDone: '知道了 ✓',
           guideSections: [
             { title: '🎯 基础玩法', items: [
               '<strong>瞄准投放：</strong>左右拖动或方向键瞄准，松手 / 空格放下仓鼠。',
@@ -2390,6 +2486,15 @@
         en: {
           htmlLang: 'en',
           pageTitle: 'Merge Big Hamster 🐹',
+          tipLb: 'Leaderboard & Badges',
+          tipSkin: 'Jar Themes',
+          tipGuide: 'Player Guide',
+          tipLang: 'Switch Language',
+          tipSound: 'Sound Settings',
+          tipRestart: 'Restart',
+          ariaClose: 'Close',
+          pointsColon: ': ',
+          shareSep: ' | ',
           langLabel: '🌐 EN',
           title: '🐹 Merge Big Hamster',
           subtitle: 'Drop & merge squishy hamsters into the King',
@@ -2418,6 +2523,9 @@
           xmasNeedPoints: function (need, giftPending) { return giftPending ? '🎁 Claim the 88-pt gift above first!' : '⭐ Need ' + need + ' more pts (~' + (need * 500) + ' score) to unlock!'; },
           pointsEarnedToast: function (gained, total, ready) { return ready ? '✨ ' + total + ' pts reached! Open 🎨 to unlock a new theme!' : '⭐ +' + gained + ' pt earned (' + total + ' pts total)'; },
           guideTitle: '📖 Player Guide',
+          guidePrev: '‹ Prev',
+          guideNext: 'Next ›',
+          guideDone: 'Got it ✓',
           guideSections: [
             { title: '🎯 How to Play', items: [
               '<strong>Aim & Drop:</strong> Drag or use Arrow keys, release / Space to drop.',
@@ -2532,6 +2640,15 @@
         ja: {
           htmlLang: 'ja',
           pageTitle: 'ハムスター合体ゲーム 🐹',
+          tipLb: 'ランキング・実績',
+          tipSkin: 'ハウスきせかえ',
+          tipGuide: 'あそびかたガイド',
+          tipLang: '言語を切り替え',
+          tipSound: 'サウンド設定',
+          tipRestart: 'やり直す',
+          ariaClose: '閉じる',
+          pointsColon: '：',
+          shareSep: '｜',
           langLabel: '🌐 日本語',
           title: '🐹 ハムスター合体',
           subtitle: '種からもちもちハムスター王まで合体しよう',
@@ -2560,6 +2677,9 @@
           xmasNeedPoints: function (need, giftPending) { return giftPending ? '🎁 まず上の88ptギフトを受け取ってね！' : '⭐ あと ' + need + 'pt で解放できるよ！'; },
           pointsEarnedToast: function (gained, total, ready) { return ready ? '✨ ' + total + 'pt到達！🎨から新しいテーマを解放しよう！' : '⭐ +' + gained + 'pt 獲得（合計 ' + total + 'pt）'; },
           guideTitle: '📖 あそびかたガイド',
+          guidePrev: '‹ 前へ',
+          guideNext: '次へ ›',
+          guideDone: 'わかった ✓',
           guideSections: [
             { title: '🎯 基本ルール', items: [
               '<strong>ねらって落とす：</strong>左右ドラッグで位置を決め、離すと落下。',
@@ -2568,10 +2688,10 @@
             ]},
             { title: '🧭 上部ボタン説明', items: [
               '<strong>🏆 ランキング：</strong>スコア記録・実績・友達との戦績シェア。',
-              '<strong>🎨 きせかえ：</strong>ポイント確認、クリスマスギフト解放、環境音。',
+              '<strong>🎨 きせかえ：</strong>ポイント確認、記念ギフト受け取り、ハウステーマ切り替え。',
               '<strong>📖 ガイド：</strong>ボタン・アイテム・ポイントの説明を表示。',
               '<strong>🌐 言語：</strong>中 / 英 / 日 / 西を切り替え。',
-              '<strong>🔊 効果音：</strong>効果音のオン・オフ。',
+              '<strong>🔊 サウンド：</strong>ゲーム効果音と環境ホワイトノイズ（小雨 / さざ波 / 夜風）の設定。',
               '<strong>↻ やり直す：</strong>最初から新しくプレイ。'
             ]},
             { title: '🧰 お助けアイテム', items: [
@@ -2674,6 +2794,15 @@
         es: {
           htmlLang: 'es',
           pageTitle: 'Fusión de Hámsters 🐹',
+          tipLb: 'Ranking y Logros',
+          tipSkin: 'Temas del Frasco',
+          tipGuide: 'Manual de Juego',
+          tipLang: 'Cambiar Idioma',
+          tipSound: 'Ajustes de Sonido',
+          tipRestart: 'Reiniciar',
+          ariaClose: 'Cerrar',
+          pointsColon: ': ',
+          shareSep: ' | ',
           langLabel: '🌐 ES',
           title: '🐹 Fusión de Hámsters',
           subtitle: 'Combina hámsters hasta crear al Rey Hámster',
@@ -2702,6 +2831,9 @@
           xmasNeedPoints: function (need, giftPending) { return giftPending ? '🎁 ¡Reclama primero el regalo de 88 puntos arriba!' : '⭐ Faltan ' + need + ' pts para desbloquear!'; },
           pointsEarnedToast: function (gained, total, ready) { return ready ? '✨ ¡' + total + ' pts! Abre 🎨 para desbloquear un tema' : '⭐ +' + gained + ' pt ganado (total: ' + total + ')'; },
           guideTitle: '📖 Manual de Juego',
+          guidePrev: '‹ Anterior',
+          guideNext: 'Siguiente ›',
+          guideDone: '¡Listo! ✓',
           guideSections: [
             { title: '🎯 Cómo Jugar', items: [
               '<strong>Apunta y suelta:</strong> Arrastra para apuntar y suelta para dejar caer.',
@@ -2710,10 +2842,10 @@
             ]},
             { title: '🧭 Botones Superiores', items: [
               '<strong>🏆 Salón de la Fama:</strong> Ranking, logros y código para amigos.',
-              '<strong>🎨 Temas y Ruido:</strong> Reclama tu regalo, desbloquea temas y ruido blanco.',
+              '<strong>🎨 Temas:</strong> Consulta puntos, reclama regalos y cambia el tema del frasco.',
               '<strong>📖 Manual:</strong> Consulta botones, poderes y reglas de puntos.',
               '<strong>🌐 Idioma:</strong> Cambia entre ZH / EN / JA / ES.',
-              '<strong>🔊 Sonido:</strong> Activa o silencia los efectos.',
+              '<strong>🔊 Sonido:</strong> Activa efectos del juego y ruido blanco (lluvia / olas / brisa).',
               '<strong>↻ Reiniciar:</strong> Empieza una partida nueva.'
             ]},
             { title: '🧰 Poderes', items: [
@@ -3931,6 +4063,7 @@
       let noiseNodes = null;
       let skinModalOpen = false;
       let guideModalOpen = false;
+      let guidePageIdx = 0;
       let soundModalOpen = false;
 
       function ensureNoiseAudio() {
@@ -4114,6 +4247,7 @@
       function updateSkinPointsUI() {
         const lang = L();
         const pointsLabelEl = document.getElementById('pointsLabel');
+        const pointsColonEl = document.getElementById('pointsColon');
         const pointsValEl = document.getElementById('pointsVal');
         const pointsRateEl = document.getElementById('pointsRateHint');
         const giftBannerEl = document.getElementById('xmasGiftBanner');
@@ -4122,6 +4256,7 @@
         const claimGiftBtn = document.getElementById('claimGiftBtn');
 
         if (pointsLabelEl) pointsLabelEl.textContent = lang.pointsLabel;
+        if (pointsColonEl) pointsColonEl.textContent = lang.pointsColon || ': ';
         if (pointsValEl) pointsValEl.textContent = String(hamsterPoints);
         if (pointsRateEl) pointsRateEl.textContent = lang.pointsRate(scoreBank);
 
@@ -4158,16 +4293,50 @@
         const lang = L();
         const titleEl = document.getElementById('guideModalTitle');
         const bodyEl = document.getElementById('guideBody');
+        const dotsEl = document.getElementById('guideDots');
+        const prevBtn = document.getElementById('guidePrevBtn');
+        const nextBtn = document.getElementById('guideNextBtn');
+        const pageInd = document.getElementById('guidePageInd');
         if (titleEl) titleEl.textContent = lang.guideTitle;
-        if (!bodyEl || !lang.guideSections) return;
-        bodyEl.innerHTML = lang.guideSections.map(function (sec) {
-          const lis = sec.items.map(function (it) { return '<li>' + it + '</li>'; }).join('');
-          return '<div class="guide-sec"><div class="guide-sec-title">' + sec.title + '</div><ul class="guide-list">' + lis + '</ul></div>';
-        }).join('');
+        if (!bodyEl || !lang.guideSections || !lang.guideSections.length) return;
+
+        const total = lang.guideSections.length;
+        guidePageIdx = Math.max(0, Math.min(total - 1, guidePageIdx));
+        const sec = lang.guideSections[guidePageIdx];
+        const lis = sec.items.map(function (it) { return '<li>' + it + '</li>'; }).join('');
+        bodyEl.innerHTML = '<div class="guide-sec"><div class="guide-sec-title">' + sec.title + '</div><ul class="guide-list">' + lis + '</ul></div>';
+        bodyEl.scrollTop = 0;
+
+        if (dotsEl) {
+          dotsEl.innerHTML = '';
+          for (let i = 0; i < total; i++) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'guide-dot' + (i === guidePageIdx ? ' active' : '');
+            dot.setAttribute('aria-label', (i + 1) + ' / ' + total);
+            dot.addEventListener('click', (function (idx) {
+              return function () {
+                guidePageIdx = idx;
+                renderGuideModal();
+              };
+            })(i));
+            dotsEl.appendChild(dot);
+          }
+        }
+        if (pageInd) pageInd.textContent = (guidePageIdx + 1) + ' / ' + total;
+        if (prevBtn) {
+          prevBtn.textContent = lang.guidePrev || '‹ Prev';
+          prevBtn.disabled = guidePageIdx === 0;
+        }
+        if (nextBtn) {
+          const isLast = guidePageIdx === total - 1;
+          nextBtn.textContent = isLast ? (lang.guideDone || 'Got it ✓') : (lang.guideNext || 'Next ›');
+        }
       }
 
       function openGuideModal() {
         guideModalOpen = true;
+        guidePageIdx = 0;
         renderGuideModal();
         const ov = document.getElementById('guideOverlay');
         if (ov) {
@@ -4252,7 +4421,6 @@
 
       function openSoundModal() {
         soundModalOpen = true;
-        updateSoundModalUI();
         updateSoundModalUI();
         updateNoiseUI();
         const ov = document.getElementById('soundOverlay');
@@ -4639,6 +4807,7 @@
       let jarShakeTimer = 0;
       let shakeDir = 1;
       let kingCelebratedThisRun = false;
+      let kingCelebrationIsDouble = false;
       let lbOpen = false;
       let kingOverlayOpen = false;
       let dexOverlayOpen = false;
@@ -4669,6 +4838,17 @@
         document.documentElement.lang = lang.htmlLang;
         document.title = lang.pageTitle;
         langBtn.textContent = lang.langLabel;
+        lbBtn.title = lang.tipLb;
+        skinBtn.title = lang.tipSkin;
+        const guideBtnEl = document.getElementById('guideBtn');
+        if (guideBtnEl) guideBtnEl.title = lang.tipGuide;
+        langBtn.title = lang.tipLang;
+        muteBtn.title = lang.tipSound;
+        restartBtn.title = lang.tipRestart;
+        ['lbCloseBtn', 'skinCloseBtn', 'soundCloseBtn', 'guideCloseBtn', 'dexCloseBtn'].forEach(function (cid) {
+          const btn = document.getElementById(cid);
+          if (btn) btn.setAttribute('aria-label', lang.ariaClose);
+        });
         gameTitleEl.textContent = lang.title;
         gameSubtitleEl.textContent = lang.subtitle;
         scoreLabelEl.textContent = lang.score;
@@ -4684,12 +4864,13 @@
         lbImportToggleBtn.textContent = lang.lbImportToggle;
         lbImportInput.placeholder = lang.lbImportPlaceholder;
         lbImportConfirmBtn.textContent = lang.lbImportBtn;
+        kingRibbonText.textContent = kingCelebrationIsDouble ? lang.kingDoubleRibbon : lang.kingRibbon;
+        kingSubText.textContent = kingCelebrationIsDouble ? lang.kingDoubleSub : lang.kingSub;
         kingContinueBtn.textContent = lang.kingContinue;
-        if (!playerNameInput.value.trim()) {
-          playerNameInput.placeholder = lang.lbDefaultNick;
-        }
-        if (lbOpen) { renderLeaderboard(); renderAchievements(); }
-        if (dexOverlayOpen) renderDexEntry(currentDexTier);
+        playerNameInput.placeholder = lang.lbDefaultNick;
+        renderLeaderboard();
+        renderAchievements();
+        renderDexEntry(currentDexTier);
         skinModalTitleEl.textContent = lang.skinModalTitle;
         skinSecLabelEl.textContent = lang.skinSecLabel;
         noiseSecLabelEl.textContent = lang.noiseSecLabel;
@@ -4707,7 +4888,8 @@
           document.getElementById('skinTagClassic').textContent = lang.skinNames.classic[1];
         }
         updateSkinPointsUI();
-        if (guideModalOpen) renderGuideModal();
+        updateSoundModalUI();
+        renderGuideModal();
         if (lang.noiseTypes) {
           noiseRainBtn.textContent = lang.noiseTypes.rain;
           noiseOceanBtn.textContent = lang.noiseTypes.ocean;
@@ -4717,9 +4899,7 @@
         nextName.textContent = tierName(nextTier);
         updateHUD();
         updateEvoStrip(null);
-        if (gameOver) {
-          populateGameOverModal();
-        }
+        populateGameOverModal();
       }
 
       function pickSpawnTier() {
@@ -5747,6 +5927,7 @@
 
       function showKingCelebration(isDouble) {
         const lang = L();
+        kingCelebrationIsDouble = !!isDouble;
         kingOverlayOpen = true;
         drawKingCelebrationPortrait();
         kingRibbonText.textContent = isDouble ? lang.kingDoubleRibbon : lang.kingRibbon;
@@ -6126,6 +6307,7 @@
         dangerTimer = 0;
 
         kingCelebratedThisRun = false;
+        kingCelebrationIsDouble = false;
         closeKingCelebration();
         closeLeaderboard();
         closeDexEntry();
@@ -6293,7 +6475,8 @@
         const nick = getPlayerNick().replace(/[|\[\]]/g, '');
         const topTier = Math.max(highestTier, list.length ? (list[0].tier || 0) : 0);
         const code = '[MBH:' + nick + '|' + topScore + '|' + topTier + ']';
-        const shareText = '🐹 ' + lang.pageTitle + '｜' + nick + '｜' + topScore + lang.ptsSuffix + '｜' + tierName(topTier) + ' (' + (topTier + 1) + '/' + TIERS.length + ') ' + code;
+        const sep = lang.shareSep || ' | ';
+        const shareText = '🐹 ' + lang.pageTitle + sep + nick + sep + topScore + lang.ptsSuffix + sep + tierName(topTier) + ' (' + (topTier + 1) + '/' + TIERS.length + ') ' + code;
         copyTextSafe(shareText).then(function () {
           showToast(lang.lbCopiedToast);
         });
@@ -6374,6 +6557,49 @@
           if (e.target === guideOverlayEl) closeGuideModal();
         });
       }
+      const guidePrevBtnEl = document.getElementById('guidePrevBtn');
+      const guideNextBtnEl = document.getElementById('guideNextBtn');
+      const guideModalCardEl = document.getElementById('guideModalCard');
+      if (guidePrevBtnEl) {
+        guidePrevBtnEl.addEventListener('click', function () {
+          if (guidePageIdx > 0) {
+            guidePageIdx--;
+            renderGuideModal();
+          }
+        });
+      }
+      if (guideNextBtnEl) {
+        guideNextBtnEl.addEventListener('click', function () {
+          const secs = L().guideSections || [];
+          if (guidePageIdx < secs.length - 1) {
+            guidePageIdx++;
+            renderGuideModal();
+          } else {
+            closeGuideModal();
+          }
+        });
+      }
+      if (guideModalCardEl) {
+        let gTouchX = null;
+        guideModalCardEl.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches.length === 1) gTouchX = e.touches[0].clientX;
+        }, { passive: true });
+        guideModalCardEl.addEventListener('touchend', function (e) {
+          if (gTouchX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - gTouchX;
+          gTouchX = null;
+          const secs = L().guideSections || [];
+          if (Math.abs(dx) > 42) {
+            if (dx < 0 && guidePageIdx < secs.length - 1) {
+              guidePageIdx++;
+              renderGuideModal();
+            } else if (dx > 0 && guidePageIdx > 0) {
+              guidePageIdx--;
+              renderGuideModal();
+            }
+          }
+        }, { passive: true });
+      }
       if (claimGiftBtnEl) {
         claimGiftBtnEl.addEventListener('click', function () {
           if (xmasGiftClaimed) return;
@@ -6446,6 +6672,9 @@
       window.addEventListener('resize', function () {
         render(performance.now());
       });
+
+      loadAchievements();
+      applyLanguage();
 
       window.addEventListener('load', function () {
         loadAchievements();
