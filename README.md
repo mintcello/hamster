@@ -4,7 +4,7 @@
 A cozy, kawaii physics-based merge game playable right in your browser on desktop and mobile.
 
 ## 🎮 在线游玩 / Play Now
-- **GitHub Pages**：https://yishidebohezhi77-eng.github.io/hamster/
+- **GitHub Pages**：https://mintcello.github.io/hamster/
 - **itch.io**：https://mintcello.itch.io/merge-big-hamster
 
 ## ✨ 游戏特色 / Features
